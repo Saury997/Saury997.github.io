@@ -31,7 +31,7 @@ export default function Navigation({
   itemsByLocale,
   siteTitleByLocale,
 }: NavigationProps) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, '') || '/';
   const locale = useLocaleStore((state) => state.locale);
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState('');
@@ -47,8 +47,11 @@ export default function Navigation({
   const resolvedLocale = i18n.enabled ? locale : i18n.defaultLocale;
 
   const effectiveItems = useMemo(() => {
-    return itemsByLocale?.[resolvedLocale] || itemsByLocale?.[i18n.defaultLocale] || items;
-  }, [i18n.defaultLocale, items, itemsByLocale, resolvedLocale]);
+    const localizedItems = itemsByLocale?.[resolvedLocale] || itemsByLocale?.[i18n.defaultLocale] || items;
+    return localizedItems.map((item) =>
+      enableOnePageMode && item.type === 'page' ? { ...item, href: `/#${item.target}` } : item
+    );
+  }, [enableOnePageMode, i18n.defaultLocale, items, itemsByLocale, resolvedLocale]);
 
   const effectiveSiteTitle = useMemo(() => {
     return siteTitleByLocale?.[resolvedLocale] || siteTitleByLocale?.[i18n.defaultLocale] || siteTitle;
@@ -64,14 +67,21 @@ export default function Navigation({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const visibleSections = useRef(new Set<string>());
-
   useEffect(() => {
-    if (enableOnePageMode) {
-      setActiveHash(window.location.hash);
-      const handleHashChange = () => setActiveHash(window.location.hash);
-      window.addEventListener('hashchange', handleHashChange);
+    const syncHash = () => setActiveHash(window.location.hash);
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
 
+    return () => {
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('popstate', syncHash);
+    };
+  }, [pathname]);
+
+  const visibleSections = useRef(new Set<string>());
+  useEffect(() => {
+    if (enableOnePageMode && pathname === '/') {
       visibleSections.current.clear();
 
       const observerCallback = (entries: IntersectionObserverEntry[]) => {
@@ -106,25 +116,23 @@ export default function Navigation({
         }
       });
 
-      return () => {
-        window.removeEventListener('hashchange', handleHashChange);
-        observer.disconnect();
-      };
+      return () => observer.disconnect();
     }
-  }, [enableOnePageMode, effectiveItems]);
+  }, [effectiveItems, enableOnePageMode, pathname]);
 
-  const isDesktopItemActive = (item: SiteConfig['navigation'][number]) =>
-    enableOnePageMode
-      ? activeHash === `#${item.target}` || (!activeHash && item.target === 'about')
-      : (item.href === '/'
-        ? pathname === '/'
-        : pathname.startsWith(item.href));
+  const getItemCurrent = ({ href, target, type }: SiteConfig['navigation'][number]) => {
+    if (href.startsWith('/#')) {
+      if (pathname === '/') {
+        return href.slice(1) === (activeHash || '#about') ? 'location' : undefined;
+      }
+      return !enableOnePageMode && type === 'page' && pathname === `/${target}` ? 'page' : undefined;
+    }
 
-  const getDesktopItemHref = (item: SiteConfig['navigation'][number]) =>
-    enableOnePageMode ? `/#${item.target}` : item.href;
+    return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'page' : undefined;
+  };
 
-  const activeItem = effectiveItems.find((item) => isDesktopItemActive(item)) ?? null;
-  const activeHref = activeItem ? getDesktopItemHref(activeItem) : null;
+  const handleNavigate = (href: string) => setActiveHash(href.startsWith('/#') ? href.slice(1) : '');
+  const activeHref = effectiveItems.find(getItemCurrent)?.href ?? null;
   const indicatorHref = hoveredHref ?? activeHref;
 
   const measureIndicator = useCallback(() => {
@@ -181,6 +189,7 @@ export default function Navigation({
                 >
                   <Link
                     href="/"
+                    onNavigate={() => handleNavigate('/')}
                     className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
                   >
                     {effectiveSiteTitle}
@@ -217,8 +226,8 @@ export default function Navigation({
                         />
                       )}
                       {effectiveItems.map((item) => {
-                        const isActive = isDesktopItemActive(item);
-                        const href = getDesktopItemHref(item);
+                        const current = getItemCurrent(item);
+                        const { href } = item;
 
                         return (
                           <Link
@@ -226,11 +235,12 @@ export default function Navigation({
                             href={href}
                             data-nav-href={href}
                             prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
+                            aria-current={current}
+                            onNavigate={() => handleNavigate(href)}
                             onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
                               'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
-                              isActive
+                              current
                                 ? 'text-primary'
                                 : hoveredHref === href
                                   ? 'text-primary'
@@ -280,15 +290,8 @@ export default function Navigation({
                 >
                   <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                     {effectiveItems.map((item, index) => {
-                      const isActive = enableOnePageMode
-                        ? (item.href === '/' ? pathname === '/' && !activeHash : activeHash === `#${item.target}`)
-                        : (item.href === '/'
-                          ? pathname === '/'
-                          : pathname.startsWith(item.href));
-
-                      const href = enableOnePageMode
-                        ? (item.href === '/' ? '/' : `/#${item.target}`)
-                        : item.href;
+                      const current = getItemCurrent(item);
+                      const { href } = item;
 
                       return (
                         <motion.div
@@ -301,10 +304,11 @@ export default function Navigation({
                             as={Link}
                             href={href}
                             prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
+                            aria-current={current}
+                            onNavigate={() => handleNavigate(href)}
                             className={cn(
                               'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
-                              isActive
+                              current
                                 ? 'text-primary bg-accent/10 border-l-4 border-accent'
                                 : 'text-neutral-600 hover:text-primary hover:bg-neutral-50'
                             )}

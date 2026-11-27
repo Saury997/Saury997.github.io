@@ -82,6 +82,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                     return (
                       <SelectedPublications
                         key={section.id}
+                        id={section.id}
                         publications={section.publications || []}
                         title={section.title}
                         enableOnePageMode={data.enableOnePageMode}

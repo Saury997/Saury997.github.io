@@ -29,7 +29,7 @@ linkedin = "https://linkedin.com"
 # Show a like button on the about page
 enable_likes = true
 
-# Display all subpages on a single page
+# Display all subpages on a single page. Individual home sections use type = "section".
 enable_one_page_mode = false
 
 [i18n]
@@ -52,31 +52,31 @@ en = "English"
 title = "About"
 type = "page"
 target = "about"
-href = "/"
+href = "/#about"
 
 [[navigation]]
 title = "Publications"
 type = "page"
 target = "publications"
-href = "/publications"
+href = "/#featured_publications"
 
 [[navigation]]
 title = "Teaching"
-type = "page"
+type = "section"
 target = "teaching"
-href = "/teaching"
+href = "/#teaching"
 
 [[navigation]]
 title = "Awards"
-type = "page"
+type = "section"
 target = "awards"
-href = "/awards"
+href = "/#awards"
 
 [[navigation]]
 title = "Services"
-type = "page"
+type = "section"
 target = "services"
-href = "/services"
+href = "/#services"
 
 [[navigation]]
 title = "CV"

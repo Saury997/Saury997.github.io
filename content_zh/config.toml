@@ -19,31 +19,31 @@ location_details = [
 title = "关于我"
 type = "page"
 target = "about"
-href = "/"
+href = "/#about"
 
 [[navigation]]
 title = "论文"
 type = "page"
 target = "publications"
-href = "/publications"
+href = "/#featured_publications"
 
 [[navigation]]
 title = "教学"
-type = "page"
+type = "section"
 target = "teaching"
-href = "/teaching"
+href = "/#teaching"
 
 [[navigation]]
 title = "奖项"
-type = "page"
+type = "section"
 target = "awards"
-href = "/awards"
+href = "/#awards"
 
 [[navigation]]
 title = "服务"
-type = "page"
+type = "section"
 target = "services"
-href = "/services"
+href = "/#services"
 
 [[navigation]]
 title = "简历"

@@ -70,9 +70,12 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
 
   let pagesToShow: PageData[] = [];
 
-  if (enableOnePageMode) {
-    pagesToShow = localeConfig.navigation
-      .filter((item) => item.type === 'page')
+  const embeddedItems = localeConfig.navigation.filter((item) =>
+    item.type === 'section' || (item.type === 'page' && (item.target === 'about' || enableOnePageMode))
+  );
+
+  if (embeddedItems.some((item) => item.target !== 'about')) {
+    pagesToShow = embeddedItems
       .map((item) => {
         const rawConfig = getPageConfig(item.target, locale);
         if (!rawConfig) return null;

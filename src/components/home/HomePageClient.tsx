@@ -72,11 +72,9 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                 switch (section.type) {
                   case 'markdown':
                     return (
-                      <About
-                        key={section.id}
-                        content={section.content || ''}
-                        title={section.title}
-                      />
+                      <div key={section.id} id={section.id === page.id ? undefined : section.id} className="scroll-mt-24">
+                        <About content={section.content || ''} title={section.title} />
+                      </div>
                     );
                   case 'publications':
                     return (

@@ -22,16 +22,22 @@ target = "about"
 href = "/#about"
 
 [[navigation]]
+title = "研究兴趣"
+type = "link"
+target = "research"
+href = "/#research"
+
+[[navigation]]
+title = "学历"
+type = "link"
+target = "education"
+href = "/#education"
+
+[[navigation]]
 title = "论文"
 type = "page"
 target = "publications"
 href = "/#featured_publications"
-
-[[navigation]]
-title = "教学"
-type = "section"
-target = "teaching"
-href = "/#teaching"
 
 [[navigation]]
 title = "奖项"

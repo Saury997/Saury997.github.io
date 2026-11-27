@@ -7,3 +7,10 @@ title = "审稿人"
 subtitle = "某期刊"
 date = "2024"
 content = "参与审阅论文。"
+
+[[items]]
+title = "示例课程"
+subtitle = "助教"
+date = "2024"
+content = "课程内容与职责简介。"
+tags = ["本科生", "计算机"]

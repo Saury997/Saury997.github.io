@@ -1,18 +1,23 @@
 type = "about"
 title = "About"
 
-[profile]
-research_interests = [
-  "Computational Physics",
-  "Mathematical Principles",
-  "Proof of Theorems"
-]
-
 [[sections]]
 id = "about"
 type = "markdown"
 source = "bio.md"
 title = "About"
+
+[[sections]]
+id = "research"
+type = "markdown"
+source = "research.md"
+title = "Research Interests"
+
+[[sections]]
+id = "education"
+type = "markdown"
+source = "education.md"
+title = "Education"
 
 [[sections]]
 id = "featured_publications"

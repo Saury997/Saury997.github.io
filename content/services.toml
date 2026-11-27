@@ -7,3 +7,10 @@ title = "Reviewer"
 subtitle = "Journal Name"
 date = "2024"
 content = "Reviewed papers for..."
+
+[[items]]
+title = "Example Course"
+subtitle = "Teaching Assistant"
+date = "2024"
+content = "Description of the course and responsibilities. Content of this course can be found [here](https://example.com)."
+tags = ["Undergraduate", "CS"]

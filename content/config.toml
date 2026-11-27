@@ -55,16 +55,22 @@ target = "about"
 href = "/#about"
 
 [[navigation]]
+title = "Research"
+type = "link"
+target = "research"
+href = "/#research"
+
+[[navigation]]
+title = "Education"
+type = "link"
+target = "education"
+href = "/#education"
+
+[[navigation]]
 title = "Publications"
 type = "page"
 target = "publications"
 href = "/#featured_publications"
-
-[[navigation]]
-title = "Teaching"
-type = "section"
-target = "teaching"
-href = "/#teaching"
 
 [[navigation]]
 title = "Awards"

@@ -31,6 +31,27 @@ const markdownComponents = {
 
 export default function CardPage({ config, embedded = false }: { config: CardPageConfig; embedded?: boolean }) {
     const Heading = embedded ? 'h2' : 'h1';
+    const headingClass = `${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-4`;
+
+    if (config.layout === 'list') {
+        return (
+            <div>
+                <Heading className={headingClass}>{config.title}</Heading>
+                <ul className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                    {config.items.map((item, index) => (
+                        <li key={index} className="flex items-baseline justify-between gap-4 py-2.5">
+                            <span className="text-base font-medium text-primary">{item.title}</span>
+                            {item.date && (
+                                <time dateTime={item.date} className="shrink-0 text-sm tabular-nums text-neutral-600">
+                                    {item.date}
+                                </time>
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        );
+    }
 
     return (
         <motion.div
@@ -39,7 +60,7 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
             transition={{ duration: 0.6, delay: 0.4 }}
         >
             <div className={embedded ? "mb-4" : "mb-8"}>
-                <Heading className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</Heading>
+                <Heading className={headingClass}>{config.title}</Heading>
                 {config.description && (
                     <div className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 max-w-2xl leading-relaxed`}>
                         <ReactMarkdown components={markdownComponents}>

@@ -1,27 +1,19 @@
 type = "card"
 title = "Awards"
-description = "Honors and awards I have received."
+layout = "list"
 
 [[items]]
 title = "Example Award"
-subtitle = "Organization"
-date = "2025"
-content = "Description of the award."
+date = "2025-11"
 
 [[items]]
 title = "Example Award"
-subtitle = "Organization"
-date = "2024"
-content = "Description of the award."
+date = "2024-09"
 
 [[items]]
 title = "Example Award"
-subtitle = "Organization"
-date = "2023"
-content = "Description of the award."
+date = "2023-06"
 
 [[items]]
 title = "Example Award"
-subtitle = "Organization"
-date = "2022"
-content = "Description of the award."
+date = "2022-12"

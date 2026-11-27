@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useMessages } from '@/lib/i18n/useMessages';
 
 export interface NewsItem {
@@ -9,29 +8,44 @@ export interface NewsItem {
 }
 
 interface NewsProps {
+    id: string;
     items: NewsItem[];
     title?: string;
 }
 
-export default function News({ items, title }: NewsProps) {
+export default function News({ id, items, title }: NewsProps) {
     const messages = useMessages();
-    const resolvedTitle = title || messages.home.news;
+    const itemsByYear = new Map<string, NewsItem[]>();
+
+    for (const item of [...items].sort((a, b) => b.date.localeCompare(a.date))) {
+        const year = item.date.split('-', 1)[0];
+        const entries = itemsByYear.get(year) ?? [];
+        entries.push(item);
+        itemsByYear.set(year, entries);
+    }
 
     return (
-        <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-        >
-            <h2 className="text-2xl font-serif font-bold text-primary mb-4">{resolvedTitle}</h2>
-            <div className="space-y-3">
-                {items.map((item, index) => (
-                    <div key={index} className="flex items-start space-x-3">
-                        <span className="text-xs text-neutral-500 mt-1 w-16 flex-shrink-0">{item.date}</span>
-                        <p className="text-sm text-neutral-700">{item.content}</p>
-                    </div>
+        <section id={id} className="scroll-mt-24">
+            <h2 className="mb-4 text-2xl font-serif font-bold text-primary">{title || messages.home.news}</h2>
+            <ol className="ml-1.5 space-y-5 border-l border-accent/45 pl-5">
+                {[...itemsByYear].map(([year, entries]) => (
+                    <li
+                        key={year}
+                        className="relative before:absolute before:-left-[1.625rem] before:top-1.5 before:size-[0.6875rem]
+                            before:rounded-full before:border-2 before:border-accent before:bg-background"
+                    >
+                        <h3 className="mb-2 text-base font-semibold tabular-nums text-primary">{year}</h3>
+                        <ul className="space-y-2">
+                            {entries.map((item, index) => (
+                                <li key={index} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-3">
+                                    <time dateTime={item.date} className="text-sm tabular-nums text-neutral-600">{item.date}</time>
+                                    <p className="text-base leading-relaxed text-neutral-700">{item.content}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </li>
                 ))}
-            </div>
-        </motion.section>
+            </ol>
+        </section>
     );
 }

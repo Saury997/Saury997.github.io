@@ -73,6 +73,12 @@ target = "publications"
 href = "/#featured_publications"
 
 [[navigation]]
+title = "News"
+type = "link"
+target = "news"
+href = "/#news"
+
+[[navigation]]
 title = "Awards"
 type = "section"
 target = "awards"

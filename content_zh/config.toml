@@ -40,6 +40,12 @@ target = "publications"
 href = "/#featured_publications"
 
 [[navigation]]
+title = "动态"
+type = "link"
+target = "news"
+href = "/#news"
+
+[[navigation]]
 title = "奖项"
 type = "section"
 target = "awards"

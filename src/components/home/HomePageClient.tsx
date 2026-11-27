@@ -92,6 +92,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                     return (
                       <News
                         key={section.id}
+                        id={section.id}
                         items={section.items || []}
                         title={section.title}
                       />

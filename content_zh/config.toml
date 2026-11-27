@@ -1,18 +1,18 @@
 [site]
-title = "PRISM 模板预览"
-description = "PRISM 学术主页模板，暂用示例资料展示各栏目。"
-last_updated = "2025年11月18日"
+title = "杨宗健的个人主页"
+description = "杨宗健的个人主页，展示有关他的各类信息"
+last_updated = "2026年11月28日"
 
 [author]
-name = "刘嘉乐"
+name = "杨宗健"
 title = "博士生"
-institution = "某某大学"
+institution = "上海科技大学"
 
 [social]
-location = "城市，国家"
+location = "上海，中国"
 location_details = [
-  "理科楼 123 室，",
-  "大学路，城市，国家"
+  "信息4号楼405室，",
+  "中科路1号，上海，中国"
 ]
 
 [[navigation]]
@@ -22,7 +22,7 @@ target = "about"
 href = "/#about"
 
 [[navigation]]
-title = "研究兴趣"
+title = "研究"
 type = "link"
 target = "research"
 href = "/#research"

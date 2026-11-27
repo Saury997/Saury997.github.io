@@ -1,13 +1,13 @@
 [[items]]
-title = "The University of Example"
-subtitle = "PhD in Natural Science"
-date = "2025–Present"
-content = "Supervised by Prof. Advisor One and Dr. Advisor Two."
+title = "ShanghaiTech University"
+subtitle = "Ph.D. in Electronic Engineering"
+date = "September 2026 – Present @ Shanghai · China"
+content = "Supervised by Prof. Dinggang Shen"
 image = "/education/example-university.png"
 
 [[items]]
-title = "The University of Example"
+title = "Heilongjiang University"
 subtitle = "BSc in Natural Science"
-date = "2021–2025"
-content = "Graduated with First Class Honours."
+date = "September 2022 – June 2026 @ Harbin · China"
+content = "Provincial Outstanding Graduate, Provincial Model Student."
 image = "/education/example-university.png"

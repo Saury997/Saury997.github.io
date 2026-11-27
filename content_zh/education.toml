@@ -1,13 +1,13 @@
 [[items]]
-title = "某某大学"
-subtitle = "自然科学博士"
-date = "2025 年至今"
-content = "导师为导师甲教授和导师乙博士。"
+title = "上海科技大学"
+subtitle = "电子信息博士"
+date = "2026年9月至今 @ 上海 · 中国"
+content = "导师为沈定刚教授"
 image = "/education/example-university.png"
 
 [[items]]
-title = "某某大学"
-subtitle = "自然科学学士"
-date = "2021–2025 年"
-content = "一等荣誉毕业。"
+title = "黑龙江大学"
+subtitle = "计算机科学学士"
+date = "2022年9月 – 2026年6月 @ 哈尔滨 · 中国"
+content = "省优秀毕业生、省三好学生"
 image = "/education/example-university.png"

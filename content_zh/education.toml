@@ -1,0 +1,13 @@
+[[items]]
+title = "某某大学"
+subtitle = "自然科学博士"
+date = "2025 年至今"
+content = "导师为导师甲教授和导师乙博士。"
+image = "/education/example-university.png"
+
+[[items]]
+title = "某某大学"
+subtitle = "自然科学学士"
+date = "2021–2025 年"
+content = "一等荣誉毕业。"
+image = "/education/example-university.png"

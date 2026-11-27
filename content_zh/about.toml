@@ -9,14 +9,14 @@ title = "关于我"
 
 [[sections]]
 id = "research"
-type = "markdown"
-source = "research.md"
+type = "research"
+source = "research.toml"
 title = "研究兴趣"
 
 [[sections]]
 id = "education"
-type = "markdown"
-source = "education.md"
+type = "education"
+source = "education.toml"
 title = "教育经历"
 
 [[sections]]

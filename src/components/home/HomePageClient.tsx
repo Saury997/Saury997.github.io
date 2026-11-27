@@ -2,6 +2,7 @@
 
 import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
+import { Education, ResearchInterests } from '@/components/home/AcademicSections';
 import SelectedPublications from '@/components/home/SelectedPublications';
 import News, { NewsItem } from '@/components/home/News';
 import PublicationsList from '@/components/publications/PublicationsList';
@@ -9,12 +10,12 @@ import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
 import type { SiteConfig } from '@/lib/config';
 import { Publication } from '@/types/publication';
-import { CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/page';
+import { CardItem, CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
-interface SectionConfig {
+export interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list';
+  type: 'markdown' | 'publications' | 'list' | 'research' | 'education';
   title?: string;
   source?: string;
   filter?: string;
@@ -22,6 +23,7 @@ interface SectionConfig {
   content?: string;
   publications?: Publication[];
   items?: NewsItem[];
+  cards?: CardItem[];
 }
 
 type PageData =
@@ -93,6 +95,14 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         items={section.items || []}
                         title={section.title}
                       />
+                    );
+                  case 'research':
+                    return (
+                      <ResearchInterests key={section.id} id={section.id} title={section.title} items={section.cards || []} />
+                    );
+                  case 'education':
+                    return (
+                      <Education key={section.id} id={section.id} title={section.title} items={section.cards || []} />
                     );
                   default:
                     return null;

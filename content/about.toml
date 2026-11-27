@@ -9,14 +9,14 @@ title = "About"
 
 [[sections]]
 id = "research"
-type = "markdown"
-source = "research.md"
+type = "research"
+source = "research.toml"
 title = "Research Interests"
 
 [[sections]]
 id = "education"
-type = "markdown"
-source = "education.md"
+type = "education"
+source = "education.toml"
 title = "Education"
 
 [[sections]]

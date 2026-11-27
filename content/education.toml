@@ -1,0 +1,13 @@
+[[items]]
+title = "The University of Example"
+subtitle = "PhD in Natural Science"
+date = "2025–Present"
+content = "Supervised by Prof. Advisor One and Dr. Advisor Two."
+image = "/education/example-university.png"
+
+[[items]]
+title = "The University of Example"
+subtitle = "BSc in Natural Science"
+date = "2021–2025"
+content = "Graduated with First Class Honours."
+image = "/education/example-university.png"

@@ -1,7 +1,3 @@
-**Template preview.** The profile, publications, and CV on this site are sample content.
+I am a direct-entry doctoral student in Electronic Information at the School of Biomedical Engineering, ShanghaiTech University. I work with [Professor Dinggang Shen](https://scholar.google.com/citations?user=v6VYQC8AAAAJ&hl) in the [IDEA Lab](https://idea.bme.shanghaitech.edu.cn/) on medical image analysis and AI for healthcare. Before joining ShanghaiTech, I studied Computer Science and Technology at Heilongjiang University, where I worked on medical image segmentation under [Professor Jiquan Ma](https://scholar.google.com/citations?user=JaCe_K8AAAAJ&hl). I ranked first in my major, twice received the Heilongjiang Provincial Merit Student award, and received Outstanding Graduate and Outstanding Undergraduate Thesis honors. I have published first-author work on medical image segmentation in *Pattern Recognition* and at MICCAI, and I serve as a reviewer for *Biomedical Signal Processing and Control*.
 
-I am a PhD student at the School of Science, University of Example, advised by [Prof. Advisor One](https://example.com) and [Dr. Advisor Two](https://example.com).
-
-Prior to this, I obtained a BSc degree with First Class Honours in Natural Science from the University of Example.
-
-My current research focuses on investigating the mathematical principles of natural philosophy.
+My current research focuses on **trustworthy generative medical imaging**. I study how to reconstruct or synthesize images from less acquired data while preserving the anatomy and lesion features that matter for diagnosis, with the goal of reducing the burden of CT and MRI scans for patients. One application I explore with [Xinyu Xie](https://www.semanticscholar.org/author/Xinyu-Xie/2244131533) at Macao Polytechnic University is virtual contrast enhancement in breast MRI. Our team tied for second place in the MAMA-SYNTH Challenge at MICCAI 2026.

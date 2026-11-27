@@ -1,7 +1,3 @@
-**模板预览。** 本站的个人资料、论文和简历均为模板示例。
+我是上海科技大学生物医学工程学院电子信息专业的直博生，师从 [IDEA Lab](https://idea.bme.shanghaitech.edu.cn/) 的[沈定刚教授](https://scholar.google.com/citations?user=v6VYQC8AAAAJ&hl)，主要从事医学图像分析与智能医学研究。此前，我在黑龙江大学完成计算机科学与技术专业的本科学习，并在[马吉权教授](https://scholar.google.com/citations?user=JaCe_K8AAAAJ&hl)指导下开展医学图像分割研究。本科期间，我的专业排名第一，两次获评黑龙江省三好学生，并获得黑龙江省优秀毕业生和优秀毕业论文荣誉。我以第一作者在 *Pattern Recognition* 和 MICCAI 发表了医学图像分割方面的研究成果，也担任 *Biomedical Signal Processing and Control* 期刊审稿人。
 
-我目前是某某大学理学院博士生，导师是 [导师甲教授](https://example.com) 和 [导师乙博士](https://example.com)。
-
-此前，我在某某大学获得自然科学学士学位（一等荣誉）。
-
-我的研究主要关注自然哲学中的数学原理。
+目前，我的研究聚焦于**可信的生成式医学成像**。我关注的是，如何用更少的采集数据重建或合成医学图像，同时保留诊断所需的解剖结构和病灶特征，从而减轻患者的 CT 或 MRI 检查负担。乳腺 MRI 虚拟增强是我与澳门理工大学的[谢欣宇](https://www.semanticscholar.org/author/Xinyu-Xie/2244131533)合作探索的一个方向。我们的团队在 MICCAI 2026 的 MAMA-SYNTH 挑战赛中并列第二。

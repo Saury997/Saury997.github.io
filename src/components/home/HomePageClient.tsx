@@ -46,6 +46,8 @@ interface HomePageClientProps {
   defaultLocale: string;
 }
 
+const homeColumns = 'mx-auto max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-3 lg:px-8';
+
 export default function HomePageClient({ dataByLocale, defaultLocale }: HomePageClientProps) {
   const locale = useLocaleStore((state) => state.locale);
   const fallback = dataByLocale[defaultLocale] || Object.values(dataByLocale)[0];
@@ -56,18 +58,22 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <div className="lg:col-span-1">
-          <Profile
-            author={data.author}
-            social={data.social}
-            features={data.features}
-            researchInterests={data.researchInterests}
-          />
-        </div>
+    <div className="min-h-screen bg-background py-8">
+      <div className={`grid ${homeColumns}`}>
+        <aside className="contents lg:pointer-events-none lg:fixed lg:inset-x-0 lg:top-24 lg:bottom-20 lg:z-10 lg:block">
+          <div className={`contents lg:grid lg:h-full lg:grid-rows-[minmax(0,1fr)] ${homeColumns}`}>
+            <div className="lg:pointer-events-auto lg:overflow-y-auto lg:pt-4 lg:pb-2">
+              <Profile
+                author={data.author}
+                social={data.social}
+                features={data.features}
+                researchInterests={data.researchInterests}
+              />
+            </div>
+          </div>
+        </aside>
 
-        <div className="lg:col-span-2 space-y-8">
+        <div className="space-y-8 lg:col-span-2 lg:col-start-2">
           {data.pagesToShow.map((page) => (
             <section key={page.id} id={page.id} className="scroll-mt-24 space-y-8">
               {page.type === 'about' && page.sections.map((section: SectionConfig) => {

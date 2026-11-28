@@ -2,6 +2,9 @@ import type { I18nConfig, I18nRuntimeConfig } from '@/types/i18n';
 
 const DEFAULT_LOCALE = 'en';
 
+// The legacy locale-storage key also contained automatically detected languages.
+export const LOCALE_PREFERENCE_STORAGE_KEY = 'locale-preference';
+
 function normalizeLocaleCode(locale: string): string {
   return locale.trim().replace('_', '-').toLowerCase();
 }

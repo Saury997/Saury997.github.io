@@ -1,10 +1,8 @@
 'use client';
 
 import { create } from 'zustand';
-import { matchLocale } from '@/lib/i18n/config';
+import { LOCALE_PREFERENCE_STORAGE_KEY, matchLocale } from '@/lib/i18n/config';
 import type { I18nRuntimeConfig } from '@/types/i18n';
-
-const LOCALE_STORAGE_KEY = 'locale-storage';
 
 interface LocaleStore {
   locale: string;
@@ -24,7 +22,7 @@ function updateDocumentLocale(locale: string) {
 
 function readPersistedLocale(locales: string[]): string | null {
   try {
-    const raw = localStorage.getItem(LOCALE_STORAGE_KEY);
+    const raw = localStorage.getItem(LOCALE_PREFERENCE_STORAGE_KEY);
     return matchLocale(raw, locales);
   } catch {
     return null;
@@ -33,7 +31,7 @@ function readPersistedLocale(locales: string[]): string | null {
 
 function writePersistedLocale(locale: string) {
   try {
-    localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    localStorage.setItem(LOCALE_PREFERENCE_STORAGE_KEY, locale);
   } catch {
     // ignore storage errors
   }
@@ -41,7 +39,7 @@ function writePersistedLocale(locale: string) {
 
 function clearPersistedLocale() {
   try {
-    localStorage.removeItem(LOCALE_STORAGE_KEY);
+    localStorage.removeItem(LOCALE_PREFERENCE_STORAGE_KEY);
   } catch {
     // ignore storage errors
   }
@@ -90,9 +88,7 @@ export const useLocaleStore = create<LocaleStore>()((set, get) => ({
       persistSelection: config.persist,
     });
 
-    if (config.persist) {
-      writePersistedLocale(initialLocale);
-    } else {
+    if (!config.persist) {
       clearPersistedLocale();
     }
 

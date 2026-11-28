@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { getConfig } from '@/lib/config';
-import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import { getRuntimeI18nConfig, LOCALE_PREFERENCE_STORAGE_KEY } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,7 +42,7 @@ function buildLocaleBootstrapScript(config: ReturnType<typeof getRuntimeI18nConf
   return `
     try {
       const cfg = ${serializedConfig};
-      const storageKey = 'locale-storage';
+      const storageKey = '${LOCALE_PREFERENCE_STORAGE_KEY}';
       const normalize = (value) => typeof value === 'string' ? value.trim().replace('_', '-').toLowerCase() : '';
       const matchLocale = (candidate) => {
         const normalized = normalize(candidate);
@@ -76,10 +76,6 @@ function buildLocaleBootstrapScript(config: ReturnType<typeof getRuntimeI18nConf
       const root = document.documentElement;
       root.lang = resolved;
       root.setAttribute('data-locale', resolved);
-
-      if (cfg.persist) {
-        localStorage.setItem(storageKey, resolved);
-      }
     } catch (e) {
       const root = document.documentElement;
       root.lang = '${config.defaultLocale}';

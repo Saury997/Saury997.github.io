@@ -1,5 +1,6 @@
 import { Building2, Gamepad2, Mail, MapPin, Music } from 'lucide-react';
 import ContentCard from '@/components/ui/ContentCard';
+import { getContactEmailAddresses } from '@/lib/utils';
 import type { ContactPageConfig } from '@/types/page';
 
 const cardGridClass = 'grid auto-rows-fr gap-3 @min-[43rem]:grid-cols-3';
@@ -50,7 +51,7 @@ export default function HomeContact({ config }: { config: ContactPageConfig }) {
           <ContentCard as="li" hoverShadow={false} className={cardClass}>
             <h3 className={labelClass}><Mail aria-hidden="true" className={contactIconClass} />{config.email.title}</h3>
             <ul className="mt-2 space-y-1 text-[0.8125rem] leading-snug">
-              {config.email.addresses.map((address) => (
+              {getContactEmailAddresses(config.email).map((address) => (
                 <li key={address}>
                   <a href={`mailto:${address}`} className="text-amber-800 underline-offset-2 [overflow-wrap:anywhere] hover:underline dark:text-accent">
                     {address}

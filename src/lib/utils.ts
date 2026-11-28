@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import type { SiteConfig } from '@/lib/config';
+import type { ContactPageConfig } from '@/types/page';
 
 export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
@@ -7,6 +8,10 @@ export function cn(...inputs: ClassValue[]) {
 
 export function getNavigationHref(item: SiteConfig['navigation'][number], enableOnePageMode?: boolean): string {
   return enableOnePageMode && item.type === 'page' ? `/#${item.target}` : item.href;
+}
+
+export function getContactEmailAddresses(email: ContactPageConfig['email']): string[] {
+  return email.addresses ?? email.items?.map(({ address }) => address) ?? [];
 }
 
 export function formatDate(date: string | Date): string {

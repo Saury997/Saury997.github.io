@@ -6,7 +6,7 @@ import type { NewsItem } from '@/components/home/News';
 import { Publication } from '@/types/publication';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig, CardItem, ContactPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
-import { getNavigationHref } from '@/lib/utils';
+import { getContactEmailAddresses, getNavigationHref } from '@/lib/utils';
 
 type PageData =
   | { type: 'about'; id: string; sections: SectionConfig[] }
@@ -123,10 +123,20 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
         }
 
         if (pageConfig.type === 'contact') {
+          const contact = pageConfig as ContactPageConfig;
+          const addresses = getContactEmailAddresses(contact.email);
           return {
             type: 'contact',
             id: item.target,
-            config: pageConfig as ContactPageConfig,
+            config: {
+              ...contact,
+              email: {
+                ...contact.email,
+                addresses,
+                // Cached clients from before the email layout change still read items.
+                items: addresses.map((address) => ({ address })),
+              },
+            },
           } as PageData;
         }
 

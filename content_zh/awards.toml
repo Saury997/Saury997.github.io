@@ -1,19 +1,72 @@
 type = "card"
-title = "奖项"
-layout = "list"
+title = "荣誉与奖项"
+layout = "awards"
 
 [[items]]
-title = "示例奖项"
-date = "2025-11"
+title = "第二名"
+subtitle = "MAMA-SYNTH Challenge"
+date = "2026"
 
 [[items]]
-title = "示例奖项"
-date = "2024-09"
+title = "三等奖"
+subtitle = "MRIxFields Challenge"
+date = "2026"
 
 [[items]]
-title = "示例奖项"
-date = "2023-06"
+title = "优秀毕业生"
+award_type = "honor"
+subtitle = "黑龙江省"
+date = "2026"
 
 [[items]]
-title = "示例奖项"
-date = "2022-12"
+title = "优秀本科毕业论文"
+award_type = "honor"
+subtitle = "黑龙江大学"
+date = "2026"
+
+[[items]]
+title = "三好学生"
+award_type = "honor"
+subtitle = "黑龙江省"
+date = "2025"
+
+[[items]]
+title = "一等奖"
+subtitle = "东北三省数学建模联赛"
+date = "2025"
+
+[[items]]
+title = "一等奖"
+subtitle = "MathorCup 大数据竞赛"
+date = "2024"
+
+[[items]]
+title = "一等奖"
+subtitle = "CUMCM 黑龙江赛区"
+date = "2024"
+
+[[items]]
+title = "三等奖"
+subtitle = "APMCM 亚太数学建模竞赛"
+date = "2024"
+
+[[items]]
+title = "一等奖"
+subtitle = "东北三省数学建模联赛"
+date = "2024"
+
+[[items]]
+title = "第一名"
+subtitle = "“钉钉杯”大数据挑战赛"
+date = "2024"
+
+[[items]]
+title = "三好学生"
+award_type = "honor"
+subtitle = "黑龙江省"
+date = "2023"
+
+[[items]]
+title = "赛区三等奖"
+subtitle = "“互联网+”创新创业大赛"
+date = "2023"

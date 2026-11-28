@@ -28,7 +28,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build static site
-        run: npm run build
+        run: |
+          export SITE_UPDATED_AT="$(git log -1 --format=%cI)"
+          npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

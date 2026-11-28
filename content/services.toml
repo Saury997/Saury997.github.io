@@ -1,16 +1,40 @@
 type = "card"
-title = "Services"
-description = "Professional services and community involvement."
+title = "Academic Services"
 
 [[items]]
-title = "Reviewer"
-subtitle = "Journal Name"
-date = "2024"
-content = "Reviewed papers for..."
+title = "Journal Reviewer"
+content = """
+- Biomedical Signal Processing and Control (BSPC)
+- Biocybernetics and Biomedical Engineering (BBE)
+"""
 
 [[items]]
-title = "Example Course"
-subtitle = "Teaching Assistant"
-date = "2024"
-content = "Description of the course and responsibilities. Content of this course can be found [here](https://example.com)."
-tags = ["Undergraduate", "CS"]
+title = "Conference Reviewer"
+content = """
+- Chinese Conference on Pattern Recognition and Computer Vision (PRCV)
+- International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI)
+"""
+
+[mentorship]
+title = "Teaching & Mentorship"
+label = "Mentored Student"
+
+[[mentorship.students]]
+title = "Lanxiang Ma"
+subtitle = "Undergraduate at Heilongjiang University → Direct-entry PhD, Intelligent Medicine Institute, Fudan University"
+content = "He was admitted through the recommendation-based pathway. I mentored him on research that led to two SCI-indexed journal papers."
+
+[invited_talks]
+title = "Invited Talks"
+
+[[invited_talks.items]]
+title = "Supervised Virtual Contrast Enhancement in Breast MRI with Multi-Domain Losses and Lesion-Aware Decoding"
+venue = "Deep-Breath Workshop · Oral presentation"
+location = "Strasbourg, France"
+date = "September 2026"
+
+[[invited_talks.items]]
+title = "FieldRF: Anatomy-Conditioned 3D Rectified Flow for Unified Cross-Field MRI Harmonization"
+venue = "MRIxFields2026 Workshop · Oral presentation"
+location = "Strasbourg, France"
+date = "October 2026"

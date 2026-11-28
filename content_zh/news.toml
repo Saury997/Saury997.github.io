@@ -1,7 +1,74 @@
 [[news]]
-date = "2025-11"
-content = "我们的工作被顶级期刊接收了 🎉"
+date = "2026-10"
+icon = "publication"
+content = "我们关于医学图像分割的论文 [**BRF-Net**](https://link.springer.com/article/10.1007/s00371-026-04808-0) 获 *The Visual Computer* 接收。"
 
 [[news]]
-date = "2025-09"
-content = "在某某大学开始博士学习"
+date = "2026-09"
+icon = "education"
+content = "正式加入上海科技大学，在 IDEA Lab 开启博士阶段的学习与研究。"
+
+[[news]]
+date = "2026-09"
+icon = "competition"
+content = "我们的团队 **ImagiCoreSynth** 在 **MRIxFields 2026 Challenge** 中获得三等奖。"
+
+[[news]]
+date = "2026-09"
+icon = "publication"
+content = "[**PE-MedSAM2**](https://doi.org/10.1109/TBME.2026.3731109) 获 *IEEE Transactions on Biomedical Engineering* 接收。这项工作探索了如何以更低的开销将 MedSAM2 适配到二维医学图像分割。"
+
+[[news]]
+date = "2026-08"
+icon = "publication"
+content = "我们的一篇胎儿体重估计[论文](https://iopscience.iop.org/article/10.1088/1361-6501/ae8613)获 *Measurement Science and Technology* 接收。"
+
+[[news]]
+date = "2026-08"
+icon = "competition"
+content = "**ImagiCoreSynth** 在 [**MAMA-SYNTH Challenge**](https://mama-research.github.io/mama-synth.html) 中获得第二名。我们参赛的工作聚焦于乳腺 MRI 虚拟增强。"
+
+[[news]]
+date = "2026-07"
+icon = "education"
+content = "从黑龙江大学毕业。四年本科时光过得很快，感谢一路上给予我指导和陪伴的老师与同学。"
+
+[[news]]
+date = "2026-07"
+icon = "honor"
+content = "毕业之际，获评**黑龙江省优秀毕业生**和**黑龙江大学荣誉毕业生**，本科毕业论文获评优秀。"
+
+[[news]]
+date = "2026-06"
+icon = "publication"
+content = "[**S³H-Net**](https://papers.miccai.org/miccai-2026/0911-Paper2653.html) 获 *MICCAI 2026* 接收。这项工作利用超像素超图为医学图像分割提供语义和空间信息。"
+
+[[news]]
+date = "2025-12"
+icon = "honor"
+content = "第二次获评黑龙江省三好学生。"
+
+[[news]]
+date = "2025-11"
+icon = "publication"
+content = "[**TSLDSeg**](https://doi.org/10.1016/j.patcog.2025.112795) 获 *Pattern Recognition* 接收。这项工作研究如何让潜空间扩散模型在医学图像分割中保留更多纹理和语义信息。"
+
+[[news]]
+date = "2025-07"
+icon = "education"
+content = "通过推免确定了博士去向，将在上海科技大学 IDEA Lab 师从沈定刚教授。"
+
+[[news]]
+date = "2024-11"
+icon = "competition"
+content = "我和队友在全国大学生数学建模竞赛（CUMCM）中获得黑龙江赛区一等奖。"
+
+[[news]]
+date = "2024-05"
+icon = "publication"
+content = "我的第一篇科研论文 [**DEGWO**](https://link.springer.com/article/10.1007/s00500-024-09878-7) 获 *Soft Computing* 接收，研究的是一种改进的灰狼优化算法。"
+
+[[news]]
+date = "2023-12"
+icon = "honor"
+content = "首次获评黑龙江省三好学生。"

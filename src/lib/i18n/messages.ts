@@ -29,6 +29,7 @@ export interface LocaleMessages {
   home: {
     about: string;
     news: string;
+    showMoreNews: string;
     selectedPublications: string;
     viewAll: string;
   };
@@ -40,10 +41,20 @@ export interface LocaleMessages {
     noResults: string;
     abstract: string;
     bibtex: string;
+    paper: string;
     code: string;
+  };
+  pdf: {
+    preview: string;
+    hidePreview: string;
+    download: string;
+    unavailable: string;
+    open: string;
   };
   footer: {
     lastUpdated: string;
+    siteVisits: string;
+    visitsUnavailable: string;
     builtWithPrism: string;
   };
 }
@@ -79,6 +90,7 @@ const en: LocaleMessages = {
   home: {
     about: 'About',
     news: 'News',
+    showMoreNews: 'Show More',
     selectedPublications: 'Selected Publications',
     viewAll: 'View All',
   },
@@ -90,10 +102,20 @@ const en: LocaleMessages = {
     noResults: 'No publications found matching your criteria.',
     abstract: 'Abstract',
     bibtex: 'BibTeX',
+    paper: 'Paper',
     code: 'Code',
   },
+  pdf: {
+    preview: 'Preview PDF',
+    hidePreview: 'Hide Preview',
+    download: 'Download PDF',
+    unavailable: 'Temporarily unavailable',
+    open: 'Open PDF in a New Tab',
+  },
   footer: {
-    lastUpdated: 'Last updated',
+    lastUpdated: 'Updated',
+    siteVisits: 'Total site visits',
+    visitsUnavailable: 'Total site visits unavailable',
     builtWithPrism: 'Built with PRISM',
   },
 };
@@ -129,6 +151,7 @@ const zh: LocaleMessages = {
   home: {
     about: '关于我',
     news: '动态',
+    showMoreNews: '查看更多',
     selectedPublications: '精选论文',
     viewAll: '查看全部',
   },
@@ -140,10 +163,20 @@ const zh: LocaleMessages = {
     noResults: '没有找到符合条件的论文。',
     abstract: '摘要',
     bibtex: 'BibTeX',
+    paper: '论文',
     code: '代码',
+  },
+  pdf: {
+    preview: '预览 PDF',
+    hidePreview: '收起预览',
+    download: '下载 PDF',
+    unavailable: '暂未开放',
+    open: '在新标签页打开 PDF',
   },
   footer: {
     lastUpdated: '最近更新',
+    siteVisits: '全站访问人次',
+    visitsUnavailable: '全站访问人次暂不可用',
     builtWithPrism: '由 PRISM 构建',
   },
 };

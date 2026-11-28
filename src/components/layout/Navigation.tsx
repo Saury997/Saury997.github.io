@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Disclosure } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
-import { cn } from '@/lib/utils';
+import { cn, getNavigationHref } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import LanguageToggle from '@/components/ui/LanguageToggle';
 import type { SiteConfig } from '@/lib/config';
@@ -34,9 +34,10 @@ export default function Navigation({
   const pathname = usePathname().replace(/\/$/, '') || '/';
   const locale = useLocaleStore((state) => state.locale);
   const [scrolled, setScrolled] = useState(false);
-  const [activeHash, setActiveHash] = useState('');
-  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [activeSectionHref, setActiveSectionHref] = useState<string | undefined>('/#about');
   const messages = useMessages();
+  const headerRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
   const [indicatorStyle, setIndicatorStyle] = useState<{
     left: number;
@@ -48,9 +49,7 @@ export default function Navigation({
 
   const effectiveItems = useMemo(() => {
     const localizedItems = itemsByLocale?.[resolvedLocale] || itemsByLocale?.[i18n.defaultLocale] || items;
-    return localizedItems.map((item) =>
-      enableOnePageMode && item.type === 'page' ? { ...item, href: `/#${item.target}` } : item
-    );
+    return localizedItems.map((item) => ({ ...item, href: getNavigationHref(item, enableOnePageMode) }));
   }, [enableOnePageMode, i18n.defaultLocale, items, itemsByLocale, resolvedLocale]);
 
   const effectiveSiteTitle = useMemo(() => {
@@ -58,72 +57,71 @@ export default function Navigation({
   }, [i18n.defaultLocale, resolvedLocale, siteTitle, siteTitleByLocale]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const isScrolled = window.scrollY > 20;
-      setScrolled(isScrolled);
+    const anchors = pathname === '/' ? effectiveItems.filter(({ href }) => href.startsWith('/#')) : [];
+    let frame: number | null = null;
+
+    const updateScroll = () => {
+      frame = null;
+      const { scrollHeight, clientHeight, scrollTop } = document.scrollingElement ?? document.documentElement;
+      const maxScroll = scrollHeight - clientHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+      const atBottom = maxScroll > 0 && maxScroll - scrollTop <= 1;
+      setScrolled(scrollTop > 20);
+
+      if (anchors.length > 0) {
+        // Include the anchor offset below the header and select the last section at the bottom.
+        const readingLine = atBottom ? Infinity : (headerRef.current?.offsetHeight ?? 0) + 32;
+        let firstTop = Infinity;
+        let firstHref: string | undefined;
+        let activeTop = -Infinity;
+        let activeHref: string | undefined;
+
+        for (const { href } of anchors) {
+          const section = document.getElementById(href.slice(2));
+          if (!section) continue;
+
+          const { top } = section.getBoundingClientRect();
+          if (top < firstTop) {
+            firstTop = top;
+            firstHref = href;
+          }
+          if (top <= readingLine && top > activeTop) {
+            activeTop = top;
+            activeHref = href;
+          }
+        }
+        setActiveSectionHref(activeHref ?? firstHref);
+      }
+
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const scheduleUpdate = () => {
+      if (frame === null) frame = window.requestAnimationFrame(updateScroll);
+    };
 
-  useEffect(() => {
-    const syncHash = () => setActiveHash(window.location.hash);
-    syncHash();
-    window.addEventListener('hashchange', syncHash);
-    window.addEventListener('popstate', syncHash);
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    resizeObserver.observe(document.body);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    scheduleUpdate();
 
     return () => {
-      window.removeEventListener('hashchange', syncHash);
-      window.removeEventListener('popstate', syncHash);
+      resizeObserver.disconnect();
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('hashchange', scheduleUpdate);
+      window.removeEventListener('pageshow', scheduleUpdate);
+      if (frame !== null) window.cancelAnimationFrame(frame);
     };
-  }, [pathname]);
-
-  const visibleSections = useRef(new Set<string>());
-  useEffect(() => {
-    if (enableOnePageMode && pathname === '/') {
-      visibleSections.current.clear();
-
-      const observerCallback = (entries: IntersectionObserverEntry[]) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleSections.current.add(entry.target.id);
-          } else {
-            visibleSections.current.delete(entry.target.id);
-          }
-        });
-
-        const firstVisible = effectiveItems.find(
-          (item) => item.type === 'page' && visibleSections.current.has(item.target)
-        );
-        if (firstVisible) {
-          setActiveHash(firstVisible.target === 'about' ? '' : `#${firstVisible.target}`);
-        }
-      };
-
-      const observerOptions = {
-        root: null,
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0,
-      };
-
-      const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-      effectiveItems.forEach((item) => {
-        if (item.type === 'page') {
-          const element = document.getElementById(item.target);
-          if (element) observer.observe(element);
-        }
-      });
-
-      return () => observer.disconnect();
-    }
-  }, [effectiveItems, enableOnePageMode, pathname]);
+  }, [effectiveItems, pathname]);
 
   const getItemCurrent = ({ href, target, type }: SiteConfig['navigation'][number]) => {
     if (href.startsWith('/#')) {
       if (pathname === '/') {
-        return href.slice(1) === (activeHash || '#about') ? 'location' : undefined;
+        return href === activeSectionHref ? 'location' : undefined;
       }
       return !enableOnePageMode && type === 'page' && pathname === `/${target}` ? 'page' : undefined;
     }
@@ -131,55 +129,53 @@ export default function Navigation({
     return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'page' : undefined;
   };
 
-  const handleNavigate = (href: string) => setActiveHash(href.startsWith('/#') ? href.slice(1) : '');
   const activeHref = effectiveItems.find(getItemCurrent)?.href ?? null;
-  const indicatorHref = hoveredHref ?? activeHref;
 
-  const measureIndicator = useCallback(() => {
+  useEffect(() => {
     const container = navContainerRef.current;
-    if (!container || !indicatorHref) {
+    const link = container && activeHref
+      ? container.querySelector<HTMLElement>(`[data-nav-href="${CSS.escape(activeHref)}"]`)
+      : null;
+    if (!container || !link) {
       setIndicatorStyle(null);
       return;
     }
-    const el = container.querySelector<HTMLElement>(
-      `[data-nav-href="${CSS.escape(indicatorHref)}"]`
-    );
-    if (!el) {
-      setIndicatorStyle(null);
-      return;
-    }
-    setIndicatorStyle({
-      left: el.offsetLeft,
-      width: el.offsetWidth,
-      top: el.offsetTop,
-      height: el.offsetHeight,
-    });
-  }, [indicatorHref]);
 
-  useEffect(() => {
+    const measureIndicator = () => {
+      setIndicatorStyle({
+        left: link.offsetLeft,
+        width: link.offsetWidth,
+        top: link.offsetTop,
+        height: link.offsetHeight,
+      });
+    };
+    const resizeObserver = new ResizeObserver(measureIndicator);
+    resizeObserver.observe(container);
     measureIndicator();
-  }, [measureIndicator]);
-
-  useEffect(() => {
-    window.addEventListener('resize', measureIndicator);
-    return () => window.removeEventListener('resize', measureIndicator);
-  }, [measureIndicator]);
+    return () => resizeObserver.disconnect();
+  }, [activeHref, effectiveItems]);
 
   return (
     <Disclosure as="nav" className="fixed top-0 left-0 right-0 z-50">
       {({ open }) => (
         <>
           <motion.div
+            ref={headerRef}
             initial={{ y: -100 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.6 }}
             className={cn(
-              'transition-all duration-300 ease-out',
+              'relative transition-all duration-300 ease-out',
               scrolled
                 ? 'bg-background/80 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg'
                 : 'bg-transparent'
             )}
           >
+            <div
+              ref={progressRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 origin-left bg-linear-to-r from-accent-dark via-accent to-accent-light [transform:scaleX(0)]"
+            />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex justify-between items-center h-16 lg:h-20">
                 <motion.div
@@ -189,7 +185,6 @@ export default function Navigation({
                 >
                   <Link
                     href="/"
-                    onNavigate={() => handleNavigate('/')}
                     className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
                   >
                     {effectiveSiteTitle}
@@ -201,16 +196,10 @@ export default function Navigation({
                     <div
                       ref={navContainerRef}
                       className="relative flex items-baseline space-x-1"
-                      onMouseLeave={() => setHoveredHref(null)}
                     >
                       {indicatorStyle && (
                         <motion.div
-                          className={cn(
-                            'absolute rounded-lg pointer-events-none',
-                            hoveredHref && hoveredHref !== activeHref
-                              ? 'bg-accent/[0.07]'
-                              : 'bg-accent/10'
-                          )}
+                          className="pointer-events-none absolute rounded-lg bg-accent/10"
                           initial={false}
                           animate={{
                             left: indicatorStyle.left,
@@ -236,15 +225,11 @@ export default function Navigation({
                             data-nav-href={href}
                             prefetch={true}
                             aria-current={current}
-                            onNavigate={() => handleNavigate(href)}
-                            onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
                               'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
                               current
                                 ? 'text-primary'
-                                : hoveredHref === href
-                                  ? 'text-primary'
-                                  : 'text-neutral-600'
+                                : 'text-neutral-600 hover:text-accent-dark dark:hover:text-accent'
                             )}
                           >
                             {item.title}
@@ -305,7 +290,6 @@ export default function Navigation({
                             href={href}
                             prefetch={true}
                             aria-current={current}
-                            onNavigate={() => handleNavigate(href)}
                             className={cn(
                               'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
                               current

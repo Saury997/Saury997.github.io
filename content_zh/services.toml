@@ -1,16 +1,40 @@
 type = "card"
 title = "学术服务"
-description = "专业服务与社区参与。"
 
 [[items]]
-title = "审稿人"
-subtitle = "某期刊"
-date = "2024"
-content = "参与审阅论文。"
+title = "期刊审稿人"
+content = """
+- Biomedical Signal Processing and Control (BSPC)
+- Biocybernetics and Biomedical Engineering (BBE)
+"""
 
 [[items]]
-title = "示例课程"
-subtitle = "助教"
-date = "2024"
-content = "课程内容与职责简介。"
-tags = ["本科生", "计算机"]
+title = "会议审稿人"
+content = """
+- 中国模式识别与计算机视觉大会（PRCV）
+- 国际医学图像计算与计算机辅助干预大会（MICCAI）
+"""
+
+[mentorship]
+title = "教学与指导"
+label = "指导学生"
+
+[[mentorship.students]]
+title = "马蓝祥"
+subtitle = "黑龙江大学本科 → 复旦大学智能医学研究院（推免直博）"
+content = "我指导他开展科研并发表了两篇 SCI 论文。"
+
+[invited_talks]
+title = "受邀报告"
+
+[[invited_talks.items]]
+title = "Supervised Virtual Contrast Enhancement in Breast MRI with Multi-Domain Losses and Lesion-Aware Decoding"
+venue = "Deep-Breath Workshop · 口头报告"
+location = "法国斯特拉斯堡"
+date = "2026年9月"
+
+[[invited_talks.items]]
+title = "FieldRF: Anatomy-Conditioned 3D Rectified Flow for Unified Cross-Field MRI Harmonization"
+venue = "MRIxFields2026 Workshop · 口头报告"
+location = "法国斯特拉斯堡"
+date = "2026年10月"

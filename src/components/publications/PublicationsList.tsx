@@ -3,13 +3,15 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+import ContentCard from '@/components/ui/ContentCard';
 import {
     MagnifyingGlassIcon,
     FunnelIcon,
     CalendarIcon,
     BookOpenIcon,
     ClipboardDocumentIcon,
-    DocumentTextIcon
+    DocumentTextIcon,
+    TrophyIcon
 } from '@heroicons/react/24/outline';
 import { Publication } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
@@ -49,6 +51,7 @@ export default function PublicationsList({ config, publications, embedded = fals
             const matchesSearch =
                 pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 pub.authors.some(author => author.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                pub.venue?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 pub.journal?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 pub.conference?.toLowerCase().includes(searchQuery.toLowerCase());
 
@@ -60,11 +63,7 @@ export default function PublicationsList({ config, publications, embedded = fals
     }, [publications, searchQuery, selectedYear, selectedType]);
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-        >
+        <div>
             <div className="mb-8">
                 <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</h1>
                 {config.description && (
@@ -191,27 +190,30 @@ export default function PublicationsList({ config, publications, embedded = fals
                         {messages.publications.noResults}
                     </div>
                 ) : (
-                    filteredPublications.map((pub, index) => (
-                        <motion.div
+                    filteredPublications.map((pub) => (
+                        <ContentCard
+                            kind="publication"
                             key={pub.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: 0.1 * index }}
-                            className="bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
+                            className="bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800"
                         >
                             <div className="flex flex-col md:flex-row gap-6">
                                 {pub.preview && (
-                                    <div className="w-full md:w-48 flex-shrink-0">
+                                    <a
+                                        href={`/papers/${pub.preview}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="block w-full md:w-48 flex-shrink-0"
+                                    >
                                         <div className="aspect-video md:aspect-[4/3] relative rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800">
                                             <Image
                                                 src={`/papers/${pub.preview}`}
                                                 alt={pub.title}
                                                 fill
-                                                className="object-cover"
+                                                className="object-contain"
                                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                             />
                                         </div>
-                                    </div>
+                                    </a>
                                 )}
                                 <div className="flex-grow">
                                     <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary mb-2 leading-tight`}>
@@ -230,8 +232,22 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             </span>
                                         ))}
                                     </p>
-                                    <p className="text-sm font-medium text-neutral-800 dark:text-neutral-600 mb-3">
-                                        {pub.journal || pub.conference} {pub.year}
+                                    <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm font-medium text-neutral-800 dark:text-neutral-600">
+                                        <span>
+                                            {(pub.venue || pub.journal || pub.conference) && (
+                                                <><em>{pub.venue || pub.journal || pub.conference}</em>{", "}</>
+                                            )}
+                                            {pub.year}
+                                        </span>
+                                        {pub.awards?.map((award) => (
+                                            <span
+                                                key={award}
+                                                className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-sky-300 bg-sky-100 px-2.5 py-1 text-xs font-bold uppercase leading-tight tracking-wide text-sky-950 dark:border-sky-700 dark:bg-sky-950 dark:text-sky-200"
+                                            >
+                                                <TrophyIcon aria-hidden="true" className="h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" />
+                                                {award}
+                                            </span>
+                                        ))}
                                     </p>
 
                                     {pub.description && (
@@ -241,14 +257,14 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     )}
 
                                     <div className="flex flex-wrap gap-2 mt-auto">
-                                        {pub.doi && (
+                                        {(pub.doi || pub.url) && (
                                             <a
-                                                href={`https://doi.org/${pub.doi}`}
+                                                href={pub.doi ? `https://doi.org/${pub.doi}` : pub.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
                                             >
-                                                DOI
+                                                {pub.doi ? "DOI" : messages.publications.paper}
                                             </a>
                                         )}
                                         {pub.code && (
@@ -335,10 +351,10 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     </AnimatePresence>
                                 </div>
                             </div>
-                        </motion.div>
+                        </ContentCard>
                     ))
                 )}
             </div>
-        </motion.div>
+        </div>
     );
 }

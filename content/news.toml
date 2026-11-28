@@ -1,7 +1,74 @@
 [[news]]
-date = "2025-11"
-content = "Our work has been accepted by a prestigious journal 🎉"
+date = "2026-10"
+icon = "publication"
+content = "Our medical image segmentation paper [**BRF-Net**](https://link.springer.com/article/10.1007/s00371-026-04808-0) was accepted by *The Visual Computer*."
 
 [[news]]
-date = "2025-09"
-content = "Starting my PhD at the University of Example"
+date = "2026-09"
+icon = "education"
+content = "I began my doctoral studies at ShanghaiTech University and joined the IDEA Lab."
+
+[[news]]
+date = "2026-09"
+icon = "competition"
+content = "Our team, **ImagiCoreSynth**, received a Third Prize in the **MRIxFields 2026 Challenge**."
+
+[[news]]
+date = "2026-09"
+icon = "publication"
+content = "[**PE-MedSAM2**](https://doi.org/10.1109/TBME.2026.3731109) was accepted by *IEEE Transactions on Biomedical Engineering*. The paper explores how to adapt MedSAM2 to 2D medical image segmentation with minimal overhead."
+
+[[news]]
+date = "2026-08"
+icon = "publication"
+content = "Our [paper](https://iopscience.iop.org/article/10.1088/1361-6501/ae8613) on estimation of fetal weight was accepted by *Measurement Science and Technology*."
+
+[[news]]
+date = "2026-08"
+icon = "competition"
+content = "**ImagiCoreSynth** placed second in the [**MAMA-SYNTH Challenge**](https://mama-research.github.io/mama-synth.html) with our work on virtual contrast enhancement in breast MRI."
+
+[[news]]
+date = "2026-07"
+icon = "education"
+content = "I graduated from Heilongjiang University. Four years went by quickly, and I’m grateful to the teachers and friends who made them memorable."
+
+[[news]]
+date = "2026-07"
+icon = "honor"
+content = "At graduation, I received provincial and university honors as a graduate, and my undergraduate thesis received an Outstanding Thesis Award."
+
+[[news]]
+date = "2026-06"
+icon = "publication"
+content = "[**S³H-Net**](https://papers.miccai.org/miccai-2026/0911-Paper2653.html) was accepted to *MICCAI 2026*. It uses superpixel hypergraphs to bring semantic and spatial information into medical image segmentation."
+
+[[news]]
+date = "2025-12"
+icon = "honor"
+content = "I received the Heilongjiang Provincial Merit Student award for the second time."
+
+[[news]]
+date = "2025-11"
+icon = "publication"
+content = "[**TSLDSeg**](https://doi.org/10.1016/j.patcog.2025.112795) was accepted by *Pattern Recognition*. It explores how latent diffusion can better preserve texture and semantic information for medical image segmentation."
+
+[[news]]
+date = "2025-07"
+icon = "education"
+content = "I secured a place in ShanghaiTech University’s direct-entry doctoral program through recommendation-based admission and will join Prof. Dinggang Shen’s IDEA Lab."
+
+[[news]]
+date = "2024-11"
+icon = "competition"
+content = "My teammates and I won First Prize in the Heilongjiang division of the **China Undergraduate Mathematical Contest in Modeling (CUMCM)**."
+
+[[news]]
+date = "2024-05"
+icon = "publication"
+content = "My first research paper, [**DEGWO**](https://link.springer.com/article/10.1007/s00500-024-09878-7), was accepted by *Soft Computing*. It introduces an improved variant of the Grey Wolf Optimizer."
+
+[[news]]
+date = "2023-12"
+icon = "honor"
+content = "I received the Heilongjiang Provincial Merit Student award for the first time."

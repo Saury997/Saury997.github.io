@@ -1,7 +1,9 @@
-[[items]]
-title = "Computational Physics"
-content = "Numerical methods and simulations for studying physical systems."
+description = "I work on medical image acquisition and analysis, aiming to reduce the burden of CT and MRI scans and improve how we delineate anatomical structures and lesions."
 
 [[items]]
-title = "Mathematical Foundations"
-content = "Mathematical principles and theorem proving in natural philosophy."
+title = "Trustworthy Generative Medical Imaging"
+content = "I study how to reconstruct or synthesize diagnostically useful images from limited acquisitions, with a focus on virtual contrast enhancement and MRI super-resolution. A central question in my work is how faithfully these methods preserve anatomy and lesion features."
+
+[[items]]
+title = "Medical Image Segmentation"
+content = "Small structures can be easy to miss, and low-contrast lesions often have poorly defined boundaries. I develop methods that combine local texture and boundary cues with broader anatomical context to better delineate organs and lesions across imaging modalities."

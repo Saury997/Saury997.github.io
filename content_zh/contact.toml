@@ -1,0 +1,37 @@
+type = "contact"
+title = "联系方式"
+hobbies_title = "业余爱好"
+
+[[hobbies]]
+icon = "music"
+title = "音乐"
+description = "我是周杰伦和孙燕姿的粉丝。"
+
+[[hobbies]]
+icon = "go"
+title = "围棋"
+description = "业余三段，不过已经很久没练习了。"
+
+[[hobbies]]
+icon = "gaming"
+title = "游戏"
+description = "喜欢玩《王者荣耀》，擅长中路和辅助，也喜欢经典的单机游戏。"
+
+[email]
+title = "邮箱"
+
+[[email.items]]
+label = "个人邮箱"
+address = "yangzj0113@126.com"
+
+[[email.items]]
+label = "学校邮箱"
+address = "yangzj2026@shanghaitech.edu.cn"
+
+[office]
+title = "办公室"
+text = "上海科技大学 BME 楼 405 室，IDEA Lab"
+
+[address]
+title = "地址"
+text = "中国上海市浦东新区华夏中路393号"

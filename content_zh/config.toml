@@ -1,7 +1,7 @@
 [site]
 title = "杨宗健的个人主页"
 description = "杨宗健的个人主页，展示有关他的各类信息"
-last_updated = "2026年11月28日"
+last_updated = "2026-11-28"
 
 [author]
 name = "杨宗健"
@@ -11,8 +11,8 @@ institution = "上海科技大学"
 [social]
 location = "上海，中国"
 location_details = [
-  "信息4号楼405室，",
-  "中科路1号，上海，中国"
+  "上海科技大学 BME 楼 405 室，IDEA Lab",
+  "中国上海市浦东新区华夏中路393号"
 ]
 
 [[navigation]]
@@ -56,6 +56,12 @@ title = "服务"
 type = "section"
 target = "services"
 href = "/#services"
+
+[[navigation]]
+title = "联系"
+type = "section"
+target = "contact"
+href = "/#contact"
 
 [[navigation]]
 title = "简历"

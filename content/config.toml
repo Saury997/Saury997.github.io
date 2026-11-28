@@ -2,7 +2,7 @@
 title = "Zongjian's Profile"
 description = "Yang Zongjian's personal homepage, showcasing various information about him."
 favicon = "/favicon.svg"
-last_updated = "November 28, 2026"
+last_updated = "2026-11-28"
 
 [author]
 name = "Zongjian Yang"
@@ -15,10 +15,10 @@ avatar = "/bio.jpg"
 
 email = "yangzj0113@126.com"
 location = "Shanghai, China"
-location_url = "https://maps.app.goo.gl/kDVLffg5fuwSDsz38"
+location_url = "https://www.google.com/maps/search/?api=1&query=393%20Middle%20Huaxia%20Road%2C%20Pudong%2C%20Shanghai%2C%20China"
 location_details = [
-  "Room 405, Information Building No. 4, ",
-  "1 Zhongke Road, Shanghai, China"
+  "IDEA Lab, Room 405, BME Building, ShanghaiTech",
+  "393 Middle Huaxia Road, Pudong, Shanghai, China"
 ]
 google_scholar = "https://scholar.google.com/citations?user=i7_TXpIAAAAJ&hl"
 orcid = "https://orcid.org/0009-0005-3200-0317"
@@ -89,6 +89,12 @@ title = "Services"
 type = "section"
 target = "services"
 href = "/#services"
+
+[[navigation]]
+title = "Contact"
+type = "section"
+target = "contact"
+href = "/#contact"
 
 [[navigation]]
 title = "CV"

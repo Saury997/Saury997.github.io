@@ -1,7 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
+import { DocumentCheckIcon, TrophyIcon } from '@heroicons/react/16/solid';
+import ContentCard from '@/components/ui/ContentCard';
 import { CardPageConfig } from '@/types/page';
 
 const markdownComponents = {
@@ -33,6 +34,34 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
     const Heading = embedded ? 'h2' : 'h1';
     const headingClass = `${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-4`;
 
+    if (config.layout === 'awards') {
+        return (
+            <div>
+                <Heading className={headingClass}>{config.title}</Heading>
+                <ul className="grid gap-x-6 sm:grid-cols-2">
+                    {config.items.map((item, index) => (
+                        <li key={index} className="flex items-start gap-2.5 border-b border-dashed border-neutral-200 py-2.5 dark:border-neutral-800">
+                            {item.award_type === 'honor' ? (
+                                <DocumentCheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
+                            ) : (
+                                <TrophyIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
+                            )}
+                            <p className="min-w-0 text-sm leading-relaxed text-neutral-700">
+                                <strong className="font-semibold text-primary">{item.title}</strong>
+                                {item.subtitle && <> · {item.subtitle}</>}
+                                {item.date && (
+                                    <span className="whitespace-nowrap text-neutral-600">
+                                        {" · "}<time dateTime={item.date}>{item.date}</time>
+                                    </span>
+                                )}
+                            </p>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        );
+    }
+
     if (config.layout === 'list') {
         return (
             <div>
@@ -54,11 +83,7 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
     }
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-        >
+        <div>
             <div className={embedded ? "mb-4" : "mb-8"}>
                 <Heading className={headingClass}>{config.title}</Heading>
                 {config.description && (
@@ -72,12 +97,10 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
 
             <div className={`grid ${embedded ? "gap-4" : "gap-6"}`}>
                 {config.items.map((item, index) => (
-                    <motion.div
+                    <ContentCard
                         key={index}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: 0.1 * index }}
-                        className={`bg-white dark:bg-neutral-900 ${embedded ? "p-4" : "p-6"} rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-lg transition-all duration-200 hover:scale-[1.01]`}
+                        hoverShadow={false}
+                        className={`bg-white dark:bg-neutral-900 ${embedded ? "p-4" : "p-6"} rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800`}
                     >
                         <div className="flex justify-between items-start mb-2">
                             <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary`}>{item.title}</h3>
@@ -106,9 +129,9 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                                 ))}
                             </div>
                         )}
-                    </motion.div>
+                    </ContentCard>
                 ))}
             </div>
-        </motion.div>
+        </div>
     );
 }

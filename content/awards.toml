@@ -1,19 +1,72 @@
 type = "card"
-title = "Awards"
-layout = "list"
+title = "Honors & Awards"
+layout = "awards"
 
 [[items]]
-title = "Example Award"
-date = "2025-11"
+title = "2nd Place"
+subtitle = "MAMA-SYNTH Challenge"
+date = "2026"
 
 [[items]]
-title = "Example Award"
-date = "2024-09"
+title = "Third Prize"
+subtitle = "MRIxFields Challenge"
+date = "2026"
 
 [[items]]
-title = "Example Award"
-date = "2023-06"
+title = "Outstanding Graduate"
+award_type = "honor"
+subtitle = "Heilongjiang Province"
+date = "2026"
 
 [[items]]
-title = "Example Award"
-date = "2022-12"
+title = "Outstanding Undergraduate Thesis"
+award_type = "honor"
+subtitle = "Heilongjiang University"
+date = "2026"
+
+[[items]]
+title = "Merit Student"
+award_type = "honor"
+subtitle = "Heilongjiang Province"
+date = "2025"
+
+[[items]]
+title = "First Prize"
+subtitle = "Northeast China Math Modeling League"
+date = "2025"
+
+[[items]]
+title = "First Prize"
+subtitle = "MathorCup Big Data Competition"
+date = "2024"
+
+[[items]]
+title = "First Prize"
+subtitle = "CUMCM, Heilongjiang Division"
+date = "2024"
+
+[[items]]
+title = "Third Prize"
+subtitle = "APMCM"
+date = "2024"
+
+[[items]]
+title = "First Prize"
+subtitle = "Northeast China Math Modeling League"
+date = "2024"
+
+[[items]]
+title = "1st Place"
+subtitle = "DingTalk Cup Big Data Challenge"
+date = "2024"
+
+[[items]]
+title = "Merit Student"
+award_type = "honor"
+subtitle = "Heilongjiang Province"
+date = "2023"
+
+[[items]]
+title = "Regional Third Prize"
+subtitle = "Internet+ Innovation & Entrepreneurship Competition"
+date = "2023"

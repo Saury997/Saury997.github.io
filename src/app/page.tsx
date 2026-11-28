@@ -4,14 +4,16 @@ import { parseBibTeX } from '@/lib/bibtexParser';
 import HomePageClient, { type HomePageLocaleData, type SectionConfig } from '@/components/home/HomePageClient';
 import type { NewsItem } from '@/components/home/News';
 import { Publication } from '@/types/publication';
-import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig, CardItem } from '@/types/page';
+import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig, CardItem, ContactPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import { getNavigationHref } from '@/lib/utils';
 
 type PageData =
   | { type: 'about'; id: string; sections: SectionConfig[] }
   | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
   | { type: 'text'; id: string; config: TextPageConfig; content: string }
-  | { type: 'card'; id: string; config: CardPageConfig };
+  | { type: 'card'; id: string; config: CardPageConfig }
+  | { type: 'contact'; id: string; config: ContactPageConfig };
 
 function processSections(sections: SectionConfig[], locale?: string): SectionConfig[] {
   return sections.map((section: SectionConfig) => {
@@ -41,8 +43,8 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
       }
       case 'research':
       case 'education': {
-        const data = section.source ? getTomlContent<{ items: CardItem[] }>(section.source, locale) : null;
-        return { ...section, cards: data?.items || [] };
+        const data = section.source ? getTomlContent<{ description?: string; items: CardItem[] }>(section.source, locale) : null;
+        return { ...section, description: data?.description ?? section.description, cards: data?.items || [] };
       }
       default:
         return section;
@@ -108,6 +110,14 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
           } as PageData;
         }
 
+        if (pageConfig.type === 'contact') {
+          return {
+            type: 'contact',
+            id: item.target,
+            config: pageConfig as ContactPageConfig,
+          } as PageData;
+        }
+
         return null;
       })
       .filter((item): item is PageData => item !== null);
@@ -119,6 +129,17 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     }];
   }
 
+  const bookmarks = new Set(
+    localeConfig.navigation
+      .map((item) => getNavigationHref(item, enableOnePageMode))
+      .filter((href) => href.startsWith('/#'))
+      .map((href) => href.slice(2))
+  );
+  const renderedIds = pagesToShow.flatMap((page) =>
+    page.type === 'about' ? [page.id, ...page.sections.map(({ id }) => id)] : [page.id]
+  );
+  const sectionDividers = [...new Set(renderedIds.filter((id) => bookmarks.has(id)))].slice(1);
+
   return {
     author: localeConfig.author,
     social: localeConfig.social,
@@ -126,6 +147,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     enableOnePageMode,
     researchInterests,
     pagesToShow,
+    sectionDividers,
   };
 }
 

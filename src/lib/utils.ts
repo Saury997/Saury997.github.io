@@ -1,7 +1,12 @@
 import { type ClassValue, clsx } from "clsx";
+import type { SiteConfig } from '@/lib/config';
 
 export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
+}
+
+export function getNavigationHref(item: SiteConfig['navigation'][number], enableOnePageMode?: boolean): string {
+  return enableOnePageMode && item.type === 'page' ? `/#${item.target}` : item.href;
 }
 
 export function formatDate(date: string | Date): string {

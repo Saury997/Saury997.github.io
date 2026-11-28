@@ -99,7 +99,7 @@ function buildLocalizedConfigMaps(
     const localizedConfig = getConfig(locale);
     navigationByLocale[locale] = localizedConfig.navigation;
     siteTitleByLocale[locale] = localizedConfig.site.title;
-    lastUpdatedByLocale[locale] = localizedConfig.site.last_updated;
+    lastUpdatedByLocale[locale] = process.env.SITE_UPDATED_AT || localizedConfig.site.last_updated;
   }
 
   return {

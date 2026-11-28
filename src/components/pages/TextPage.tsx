@@ -1,6 +1,9 @@
 'use client';
 
+import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowDownTrayIcon, EyeIcon, EyeSlashIcon } from '@heroicons/react/16/solid';
+import { useMessages } from '@/lib/i18n/useMessages';
 import ReactMarkdown from 'react-markdown';
 import { TextPageConfig } from '@/types/page';
 
@@ -10,7 +13,25 @@ interface TextPageProps {
     embedded?: boolean;
 }
 
+const pdfActionClass = "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium";
+const activePdfAction = "border-accent/40 text-accent hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const inactivePdfAction = "cursor-default border-neutral-200 bg-neutral-100 text-neutral-500 dark:border-neutral-800 dark:bg-neutral-800";
+
 export default function TextPage({ config, content, embedded = false }: TextPageProps) {
+    const messages = useMessages();
+    const previewId = useId();
+    const statusId = useId();
+    const [showPreview, setShowPreview] = useState(false);
+    const pdfEnabled = config.pdf?.enabled === true;
+    const previewVisible = pdfEnabled && showPreview;
+    const actionClass = pdfActionClass + " " + (pdfEnabled ? activePdfAction : inactivePdfAction);
+    const downloadLabel = (
+        <>
+            <ArrowDownTrayIcon aria-hidden="true" className="size-4" />
+            {messages.pdf.download}
+        </>
+    );
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -23,6 +44,55 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                 <p className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 mb-8 max-w-2xl`}>
                     {config.description}
                 </p>
+            )}
+            {config.pdf && (
+                <div className="mb-6">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <button
+                            type="button"
+                            disabled={!pdfEnabled}
+                            aria-describedby={pdfEnabled ? undefined : statusId}
+                            aria-controls={pdfEnabled ? previewId : undefined}
+                            aria-expanded={pdfEnabled ? previewVisible : undefined}
+                            onClick={() => setShowPreview((visible) => !visible)}
+                            className={actionClass}
+                        >
+                            {previewVisible ? <EyeSlashIcon aria-hidden="true" className="size-4" /> : <EyeIcon aria-hidden="true" className="size-4" />}
+                            {previewVisible ? messages.pdf.hidePreview : messages.pdf.preview}
+                        </button>
+                        {pdfEnabled ? (
+                            <a href={config.pdf.source} download className={actionClass}>
+                                {downloadLabel}
+                            </a>
+                        ) : (
+                            <button type="button" disabled aria-describedby={statusId} className={actionClass}>
+                                {downloadLabel}
+                            </button>
+                        )}
+                        <span id={statusId} className="text-sm text-neutral-600">
+                            {pdfEnabled ? config.pdf.title : messages.pdf.unavailable}
+                        </span>
+                    </div>
+                    <div id={previewId} hidden={!previewVisible}>
+                        {previewVisible && (
+                            <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800">
+                                <a
+                                    href={config.pdf.source}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-block px-3 py-2 text-sm font-medium text-accent hover:underline"
+                                >
+                                    {messages.pdf.open}
+                                </a>
+                                <iframe
+                                    src={config.pdf.source}
+                                    title={config.pdf.title}
+                                    className="block h-[75vh] min-h-80 w-full bg-white"
+                                />
+                            </div>
+                        )}
+                    </div>
+                </div>
             )}
             <div className="text-neutral-700 dark:text-neutral-600 leading-relaxed">
                 <ReactMarkdown

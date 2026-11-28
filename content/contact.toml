@@ -1,0 +1,37 @@
+type = "contact"
+title = "Contact"
+hobbies_title = "Miscellaneous"
+
+[[hobbies]]
+icon = "music"
+title = "Music"
+description = "I’m a fan of Jay Chou and Stefanie Sun."
+
+[[hobbies]]
+icon = "go"
+title = "Go"
+description = "I’m an amateur 3-dan, though I haven’t practiced in a long time."
+
+[[hobbies]]
+icon = "gaming"
+title = "Gaming"
+description = "In Honor of Kings, I’m best at mid lane and support. I also enjoy classic single-player games."
+
+[email]
+title = "Email"
+
+[[email.items]]
+label = "Personal"
+address = "yangzj0113@126.com"
+
+[[email.items]]
+label = "University"
+address = "yangzj2026@shanghaitech.edu.cn"
+
+[office]
+title = "Office"
+text = "IDEA Lab, Room 405, BME Building, ShanghaiTech"
+
+[address]
+title = "Address"
+text = "393 Middle Huaxia Road, Pudong, Shanghai, China"

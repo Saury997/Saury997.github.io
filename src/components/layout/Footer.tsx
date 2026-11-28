@@ -7,7 +7,7 @@ import { useLocaleStore } from '@/lib/stores/localeStore';
 import { useMessages } from '@/lib/i18n/useMessages';
 
 const SITE_ORIGIN = 'https://saury997.github.io';
-const VISIT_COUNTER_URL = 'https://busuanzi.9420.ltd/api';
+const VISIT_COUNTER_URL = 'https://bsz.iirose.cn/api';
 let latestVisit: { pathname: string; result: Promise<number | null> } | undefined;
 
 interface FooterProps {

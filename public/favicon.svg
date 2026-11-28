@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
-  <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-size="80">💪</text>
-</svg> 
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="#17243A" stroke="#334155"/>
+  <path d="M7.25 8h11.5v3.1L11 20.5h9.3V24H6.5v-3.25l7.8-9.25H6.5Z" fill="#E4B976"/>
+  <path d="M21.25 8H26v9.85A6.15 6.15 0 0 1 19.85 24h-2.9v-3.5h2.9a2.65 2.65 0 0 0 2.65-2.65V11.5h-1.25Z" fill="#E4B976"/>
+</svg>

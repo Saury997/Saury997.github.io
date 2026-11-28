@@ -1,7 +1,7 @@
 [site]
 title = "Zongjian's Profile"
 description = "Yang Zongjian's personal homepage, showcasing various information about him."
-favicon = "/favicon.svg"
+favicon = "/favicon.svg?v=c6649f8a"
 last_updated = "2026-11-28"
 
 [author]

@@ -2,7 +2,8 @@ import { Building2, Gamepad2, Mail, MapPin, Music } from 'lucide-react';
 import ContentCard from '@/components/ui/ContentCard';
 import type { ContactPageConfig } from '@/types/page';
 
-const cardClass = 'border border-neutral-200 bg-neutral-50 p-4 rounded-lg dark:border-neutral-300/65 dark:bg-neutral-800/45';
+const cardGridClass = 'grid auto-rows-fr gap-3 @min-[43rem]:grid-cols-3';
+const cardClass = 'rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-4 dark:border-neutral-300/65 dark:bg-neutral-800/45';
 const headingClass = 'mb-4 text-2xl font-serif font-bold text-primary';
 const labelClass = 'flex items-center gap-2 text-sm font-medium text-neutral-600';
 const contactIconClass = 'size-4 shrink-0 text-amber-700 dark:text-accent';
@@ -26,9 +27,9 @@ const hobbyIcons = {
 export default function HomeContact({ config }: { config: ContactPageConfig }) {
   return (
     <>
-      <section aria-labelledby="contact-hobbies-title">
+      <section aria-labelledby="contact-hobbies-title" className="@container">
         <h2 id="contact-hobbies-title" className={headingClass}>{config.hobbies_title}</h2>
-        <ul className="grid gap-3 sm:grid-cols-3">
+        <ul className={cardGridClass}>
           {config.hobbies.map((hobby) => {
             const Icon = hobbyIcons[hobby.icon];
             return (
@@ -43,26 +44,20 @@ export default function HomeContact({ config }: { config: ContactPageConfig }) {
           })}
         </ul>
       </section>
-      <section aria-labelledby="contact-details-title">
+      <section aria-labelledby="contact-details-title" className="@container">
         <h2 id="contact-details-title" className={headingClass}>{config.title}</h2>
-        <ul className="grid gap-3 sm:grid-cols-3">
+        <ul className={cardGridClass}>
           <ContentCard as="li" hoverShadow={false} className={cardClass}>
             <h3 className={labelClass}><Mail aria-hidden="true" className={contactIconClass} />{config.email.title}</h3>
-            <dl className="mt-2 space-y-2">
-              {config.email.items.map(({ address, label }) => {
-                const domainStart = address.lastIndexOf('@') + 1;
-                return (
-                  <div key={address}>
-                    <dt className="text-xs text-neutral-600">{label}</dt>
-                    <dd className="mt-0.5 leading-snug">
-                      <a href={`mailto:${address}`} className="text-[0.8125rem] text-amber-800 underline-offset-2 [overflow-wrap:anywhere] hover:underline dark:text-accent">
-                        {address.slice(0, domainStart)}<wbr />{address.slice(domainStart)}
-                      </a>
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
+            <ul className="mt-2 space-y-1 text-[0.8125rem] leading-snug">
+              {config.email.addresses.map((address) => (
+                <li key={address}>
+                  <a href={`mailto:${address}`} className="text-amber-800 underline-offset-2 [overflow-wrap:anywhere] hover:underline dark:text-accent">
+                    {address}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </ContentCard>
           <ContentCard as="li" hoverShadow={false} className={cardClass}>
             <h3 className={labelClass}><Building2 aria-hidden="true" className={contactIconClass} />{config.office.title}</h3>

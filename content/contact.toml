@@ -15,18 +15,11 @@ description = "I’m an amateur 3-dan, though I haven’t practiced in a long ti
 [[hobbies]]
 icon = "gaming"
 title = "Gaming"
-description = "In Honor of Kings, I’m best at mid lane and support. I also enjoy classic single-player games."
+description = "I main mid in Honor of Kings and enjoy classic single-player games."
 
 [email]
 title = "Email"
-
-[[email.items]]
-label = "Personal"
-address = "yangzj0113@126.com"
-
-[[email.items]]
-label = "University"
-address = "yangzj2026@shanghaitech.edu.cn"
+addresses = ["yangzj0113@126.com", "yangzj2026@shanghaitech.edu.cn"]
 
 [office]
 title = "Office"

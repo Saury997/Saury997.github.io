@@ -29,7 +29,7 @@ export interface ContactPageConfig extends BasePageConfig {
     }[];
     email: {
         title: string;
-        items: { label: string; address: string }[];
+        addresses: string[];
     };
     office: { title: string; text: string };
     address: { title: string; text: string };

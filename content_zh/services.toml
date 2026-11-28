@@ -11,8 +11,8 @@ content = """
 [[items]]
 title = "会议审稿人"
 content = """
-- 中国模式识别与计算机视觉大会（PRCV）
-- 国际医学图像计算与计算机辅助干预大会（MICCAI）
+- Chinese Conference on Pattern Recognition and Computer Vision (PRCV)
+- International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI)
 """
 
 [mentorship]
@@ -20,7 +20,7 @@ title = "教学与指导"
 label = "指导学生"
 
 [[mentorship.students]]
-title = "马蓝祥"
+title = "马蓝翔"
 subtitle = "黑龙江大学本科 → 复旦大学智能医学研究院（推免直博）"
 content = "我指导他开展科研并发表了两篇 SCI 论文。"
 

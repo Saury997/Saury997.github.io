@@ -52,6 +52,18 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
   });
 }
 
+function versionLocalAvatar(avatar: string): string {
+  const updatedAt = process.env.SITE_UPDATED_AT;
+  if (!updatedAt || !avatar.startsWith('/') || avatar.startsWith('//')) return avatar;
+
+  const base = 'https://local.invalid';
+  const url = new URL(avatar, base);
+  if (url.origin !== base) return avatar;
+
+  url.searchParams.set('v', updatedAt);
+  return url.pathname + url.search + url.hash;
+}
+
 function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
   const localeConfig = getConfig(locale);
   const enableOnePageMode = localeConfig.features.enable_one_page_mode;
@@ -141,7 +153,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
   const sectionDividers = [...new Set(renderedIds.filter((id) => bookmarks.has(id)))].slice(1);
 
   return {
-    author: localeConfig.author,
+    author: { ...localeConfig.author, avatar: versionLocalAvatar(localeConfig.author.avatar) },
     social: localeConfig.social,
     features: localeConfig.features,
     enableOnePageMode,

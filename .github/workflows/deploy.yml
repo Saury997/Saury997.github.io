@@ -16,6 +16,7 @@ jobs:
       contents: read
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      NEXT_PUBLIC_BASE_PATH: /profile
 
     steps:
       - name: Check out source
@@ -31,10 +32,11 @@ jobs:
         run: |
           export SITE_UPDATED_AT="$(git log -1 --format=%cI)"
           npm run build
+          node scripts/prepare-pages.mjs
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: out
+          path: build
 
   deploy:
     needs: build

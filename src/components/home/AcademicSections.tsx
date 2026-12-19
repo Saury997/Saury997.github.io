@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { withBasePath } from '@/lib/utils';
 import { MapPin, Presentation } from 'lucide-react';
 import ContentCard from '@/components/ui/ContentCard';
 import type { CardItem, InvitedTalksConfig, MentorshipConfig } from '@/types/page';
@@ -115,7 +116,7 @@ export function Education({ id, title, items }: AcademicSectionProps) {
             {item.image && (
               <span className="shrink-0 rounded-full bg-white p-1 sm:p-1.5 dark:ring-1 dark:ring-white/20">
                 <Image
-                  src={item.image}
+                  src={withBasePath(item.image)}
                   alt=""
                   width={72}
                   height={72}

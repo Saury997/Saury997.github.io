@@ -6,6 +6,13 @@ export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
 }
 
+// Next Link handles basePath automatically. Public files and plain URLs need it explicitly.
+export function withBasePath(path: string): string {
+  return path.startsWith('/') && !path.startsWith('//')
+    ? (process.env.NEXT_PUBLIC_BASE_PATH || '') + path
+    : path;
+}
+
 export function getNavigationHref(item: SiteConfig['navigation'][number], enableOnePageMode?: boolean): string {
   return enableOnePageMode && item.type === 'page' ? `/#${item.target}` : item.href;
 }

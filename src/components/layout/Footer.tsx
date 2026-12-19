@@ -45,7 +45,7 @@ function VisitCounter() {
 
     // The theme provider remounts the footer during hydration.
     if (latestVisit?.pathname !== pathname) {
-      latestVisit = { pathname, result: recordVisit(pathname) };
+      latestVisit = { pathname, result: recordVisit(window.location.pathname) };
     }
 
     let active = true;

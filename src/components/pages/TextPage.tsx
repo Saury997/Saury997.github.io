@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownTrayIcon, EyeIcon, EyeSlashIcon } from '@heroicons/react/16/solid';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { withBasePath } from '@/lib/utils';
 import ReactMarkdown from 'react-markdown';
 import { TextPageConfig } from '@/types/page';
 
@@ -61,7 +62,7 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                             {previewVisible ? messages.pdf.hidePreview : messages.pdf.preview}
                         </button>
                         {pdfEnabled ? (
-                            <a href={config.pdf.source} download className={actionClass}>
+                            <a href={withBasePath(config.pdf.source)} download className={actionClass}>
                                 {downloadLabel}
                             </a>
                         ) : (
@@ -77,7 +78,7 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                         {previewVisible && (
                             <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800">
                                 <a
-                                    href={config.pdf.source}
+                                    href={withBasePath(config.pdf.source)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-block px-3 py-2 text-sm font-medium text-accent hover:underline"
@@ -85,7 +86,7 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                                     {messages.pdf.open}
                                 </a>
                                 <iframe
-                                    src={config.pdf.source}
+                                    src={withBasePath(config.pdf.source)}
                                     title={config.pdf.title}
                                     className="block h-[75vh] min-h-80 w-full bg-white"
                                 />

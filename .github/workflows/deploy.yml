@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
@@ -30,7 +32,8 @@ jobs:
         run: npm ci
       - name: Build static site
         run: |
-          export SITE_UPDATED_AT="$(git log -1 --format=%cI)"
+          # The academic footer and avatar date track profile changes only.
+          export SITE_UPDATED_AT="$(git log -1 --format=%cI -- src content content_zh public next.config.ts package.json package-lock.json)"
           npm run build
           node scripts/prepare-pages.mjs
       - name: Upload Pages artifact

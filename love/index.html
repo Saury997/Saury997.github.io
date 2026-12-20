@@ -1,0 +1,508 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; frame-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#212139"><title>给你 · Dear Us</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>/* The cover never styles the pages inside the room. */
+#gate,#gate * {box-sizing:border-box}
+#gate {
+ --ink:#563525;--red:#943c29;--paper:#fff5db;--kai:STKaiti,'Kaiti SC',KaiTi,'Songti SC','Noto Serif CJK SC',serif;
+ position:fixed;inset:0;z-index:10;overflow:auto;display:flex;overscroll-behavior:contain;
+ padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+ color:var(--ink);font:18px/1.45 var(--kai);-webkit-text-size-adjust:100%;text-size-adjust:100%;
+ background:radial-gradient(ellipse at 53% 52%,#66515555,transparent 66%),radial-gradient(ellipse at 18% 0%,#334563,transparent 62%),linear-gradient(142deg,#172541,#211e37 72%,#3c2b3c)
+}
+#gate[hidden],#gate [hidden]{display:none!important}
+#gate .du-defs{position:absolute;pointer-events:none;width:0;height:0}
+#gate .du-book {margin:auto;position:relative;isolation:isolate;display:grid;grid-template-columns:45% minmax(0,55%);width:min(100%,900px);flex:none;
+  box-shadow:0 18px 54px #08071582,0 2px 5px #100c1b88,0 0 0 1px #dfc493,0 4px 0 #a07b52,0 5px 0 #f7dca1;overflow:hidden;border-radius:4px 7px 7px 4px;background:var(--paper)}
+#gate .du-art {position:relative;min-height:465px;overflow:hidden;background:#273757}
+#gate .du-art>svg {display:block;width:100%;height:100%;position:absolute;inset:0}
+#gate .du-art .du-strip {display:none}
+#gate .du-art::after{content:'';position:absolute;inset:0;box-shadow:inset -7px 0 14px #260f1b4d,inset 0 0 32px #17132559}
+#gate .du-leaf{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;text-align:center;padding:42px clamp(30px,5.1vw,64px) 17px;
+ background:linear-gradient(90deg,#82512033,transparent 4%,transparent 98%,#8056221a),radial-gradient(ellipse at 70% 20%,#fffbed,#fff4db 67%,#f1d6ab)}
+#gate .du-leaf::before{content:'';position:absolute;inset:11px;border:1px solid #a46d3f55;pointer-events:none}
+#gate .du-sign {display:flex;justify-content:center;align-items:center;gap:12px;letter-spacing:.03em;color:var(--red);font:italic 20px/1.25 Georgia,'Times New Roman',serif}
+#gate .du-sign::before,#gate .du-sign::after {content:'';width:30px;height:1px;background:#b88e56a6}
+#gate #du-title {margin:9px 0 0;letter-spacing:.13em;text-indent:.13em;font:normal clamp(48px,5vw,61px)/1.22 STXingkai,'华文行楷',var(--kai);color:#563325}
+#gate .du-thread {margin:-1px auto 0;width:162px;height:21px;fill:none;stroke:#b17939;stroke-linecap:round;stroke-width:1.55}
+#gate p{margin:0}
+#gate .du-greeting{font:19px/1.5 var(--kai);letter-spacing:.03em;margin:16px auto 30px;color:#67412b}
+#gate button,#gate input {font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;min-width:0;-webkit-appearance:none;appearance:none}
+#gate button{touch-action:manipulation;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#gate button:focus-visible {outline:3px solid #3e6764;outline-offset:2px}
+#gate #unlock {display:grid;gap:15px;grid-template-columns:minmax(0,1fr);width:100%;margin:0}
+#gate .du-key {position:relative;min-width:0;display:flex;align-items:center;gap:10px;height:52px;border:1px solid #b69366;border-radius:5px;padding-left:13px;background:#fffdf3d9}
+#gate .du-key:focus-within {outline:2px solid #346963;outline-offset:1px}
+#gate .du-key>svg{width:23px;height:23px;flex:none;fill:none;stroke:#9a582e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#gate #key{flex:1;display:block;width:100%;height:100%;outline:none;font-size:17px;line-height:1.5}
+#gate #key::placeholder {color:#815f45;opacity:1;font-size:16px}
+#gate #key::-ms-reveal{display:none}
+#gate #reveal{min-width:56px;min-height:44px;font-size:16px;line-height:1.3;color:var(--red);background:linear-gradient(#cfb78e,#cfb78e) no-repeat left center/1px 1.45em}
+#gate #open {display:block;width:100%;font-size:21px;line-height:1.35;letter-spacing:.13em;text-indent:.13em;min-height:52px;border-radius:5px;background:linear-gradient(115deg,#a24a31,#8f3526);color:#fff6db;box-shadow:0 3px 7px #6c342029,inset 0 0 0 1px #74241977,inset 0 0 0 4px #943523,inset 0 0 0 5px #e4ae716e}
+#gate #open:is(:hover,:focus-visible){background:#803124}
+#gate #direct{justify-self:center;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;font-size:17px;letter-spacing:.04em;color:#813623;margin-top:-6px}
+#gate #direct svg{width:18px;height:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#gate #direct:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+#gate button:disabled{cursor:wait;opacity:.69}
+#gate #feedback {margin-top:0;min-height:24px;font:16px/1.5 var(--kai);color:#882b1f;overflow-wrap:anywhere}
+@media(max-width:780px){
+ #gate .du-book{grid-template-columns:40% minmax(0,60%)}
+ #gate .du-leaf{padding:38px 28px 18px}
+ #gate .du-art{min-height:420px}
+}
+@media(max-width:660px),(max-aspect-ratio:4/5) {
+ #gate {padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ #gate .du-book{display:block;max-width:480px}
+ #gate .du-art{height:clamp(146px,46vw,247px);min-height:0}
+ #gate .du-art .du-full{display:none}
+ #gate .du-art .du-strip{display:block}
+ #gate .du-leaf{padding:28px clamp(20px,7vw,50px) 12px;background:radial-gradient(ellipse at 70% 20%,#fffbed,#fff4db 67%,#f1d6ab)}
+ #gate .du-leaf::before {inset:9px}
+ #gate .du-sign{font-size:17px}
+ #gate #du-title{margin:5px 0 0;font-size:44px}
+ #gate .du-thread{height:16px;width:138px}
+ #gate .du-greeting{font-size:17px;margin:12px 0 21px}
+ #gate #unlock{gap:12px}
+ #gate .du-key{gap:6px;padding-left:9px}
+ #gate #reveal{min-width:49px;font-size:15px}
+ #gate #feedback{font-size:15px;min-height:23px}
+}
+@media(max-width:355px) {
+ #gate .du-key>svg {display:none}
+ #gate .du-greeting{font-size:16px;letter-spacing:0}
+}
+@media(max-height:620px) {
+ #gate .du-art{height:auto}
+}
+@media(max-height:620px) and (max-width:660px) {
+ #gate .du-art{height:clamp(118px,38vw,158px)}
+}
+@media(max-height:620px) {
+ #gate .du-leaf{padding:21px 20px 8px}
+ #gate .du-greeting {font-size:16px;margin:6px 0 14px;letter-spacing:0}
+ #gate #du-title{font-size:38px;line-height:1.15}
+ #gate .du-thread{width:100px;height:15px}
+ #gate .du-key,#gate #open{height:46px;min-height:46px}
+ #gate #feedback{margin-top:0}
+ #gate #unlock{gap:9px}
+}
+@media(max-height:520px) and (min-width:530px) {
+ #gate {padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ #gate .du-book{display:grid;grid-template-columns:minmax(0,1fr) max(304px,53%);max-width:700px}
+ #gate .du-art{height:auto;min-height:0}
+ #gate .du-art .du-full{display:block}
+ #gate .du-art .du-strip{display:none}
+ #gate .du-leaf{padding:22px 23px 8px}
+ #gate .du-sign{font-size:16px}
+ #gate #du-title{margin-top:4px}
+ #gate .du-key{gap:4px;padding-left:9px}
+ #gate .du-key>svg{width:19px}
+ #gate #reveal{font-size:15px;min-width:47px}
+}
+@media(max-height:380px) {
+ #gate .du-thread{display:none}
+ #gate .du-sign{display:none}
+ #gate #du-title{font-size:32px}
+ #gate .du-leaf{padding-top:16px}
+ #gate #feedback{min-height:20px;font-size:14px}
+}
+@media (max-height:400px) and (max-width:529px) {
+ #gate .du-art{display:none}
+ #gate .du-book{max-width:390px}
+}
+@media (max-height:300px) {
+ #gate .du-greeting{display:none}
+ #gate #du-title{font-size:25px;margin:0 0 5px}
+ #gate .du-leaf{padding:11px 16px}
+ #gate #feedback:empty {display:none}
+ #gate #feedback {font-size:14px}
+}
+@media(max-width:529px) and (max-height:520px) {
+ #gate .du-sign,#gate #feedback:empty {display:none}
+ #gate .du-leaf{padding-top:14px;padding-bottom:20px}
+ #gate .du-thread{height:12px}
+ #gate #du-title {margin-top:1px}
+}
+
+html,body{height:100%;margin:0;background:#1d233b;overflow:hidden}
+#stage{position:fixed;left:env(safe-area-inset-left,0px);top:env(safe-area-inset-top,0px);width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:block;border:0;background:#f9e8c6}
+#wait:not([hidden]){position:fixed;inset:0;z-index:12;background:#1d233bde;color:#ffecd2;display:flex;flex-direction:column;align-items:center;justify-content:center;font:19px/1.8 STKaiti,KaiTi,serif}
+#wait button{font:inherit;background:transparent;color:inherit;border:1px solid #ffe6bb90;padding:6px 20px;border-radius:40px;cursor:pointer}
+#gate button:disabled{cursor:wait;opacity:.7}
+#feedback{font-variant-numeric:tabular-nums}
+noscript{position:fixed;z-index:20;background:#feeacd;inset:35% 10%;padding:24px;text-align:center}
+</style></head><body><main id="gate" aria-labelledby="du-title">
+  <svg class="du-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="du-sky" x2="0" y2="1">
+        <stop stop-color="#101c43"/><stop offset=".44" stop-color="#335487"/><stop offset=".75" stop-color="#847aa0"/><stop offset="1" stop-color="#f6b278"/>
+      </linearGradient>
+      <linearGradient id="du-water" x2=".1" y2="1">
+        <stop stop-color="#51649a"/><stop offset=".4" stop-color="#384e7c"/><stop offset="1" stop-color="#152b51"/>
+      </linearGradient>
+      <linearGradient id="du-curtain">
+        <stop stop-color="#815b50"/><stop offset=".27" stop-color="#f4b981"/><stop offset=".47" stop-color="#aa7460"/><stop offset=".65" stop-color="#e2a377"/><stop offset="1" stop-color="#ffe3af"/>
+      </linearGradient>
+      <linearGradient id="du-glass" x2=".85" y2=".8">
+        <stop stop-color="#44847a"/><stop offset=".22" stop-color="#30695f"/><stop offset=".58" stop-color="#135551"/><stop offset=".88" stop-color="#0f393c"/><stop offset="1" stop-color="#397565"/>
+      </linearGradient>
+      <linearGradient id="du-oak" x2="0" y2="1">
+        <stop stop-color="#593238"/><stop offset=".35" stop-color="#a5623b"/><stop offset="1" stop-color="#532930"/>
+      </linearGradient>
+      <linearGradient id="du-brass">
+        <stop stop-color="#79371b"/><stop offset=".31" stop-color="#e89a36"/><stop offset=".48" stop-color="#fff1aa"/><stop offset=".62" stop-color="#ce7b26"/><stop offset=".8" stop-color="#853e1e"/><stop offset="1" stop-color="#e8b560"/>
+      </linearGradient>
+      <linearGradient id="du-china">
+        <stop stop-color="#da9563"/><stop offset=".4" stop-color="#ffe4af"/><stop offset="1" stop-color="#fff1cb"/>
+      </linearGradient>
+      <radialGradient id="du-glow">
+        <stop stop-color="#fff0a7"/><stop offset=".3" stop-color="#ffb352" stop-opacity=".56"/><stop offset="1" stop-color="#f69335" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="du-fiber" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" seed="5" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <path id="du-spark" fill="#fff1b5" d="M0-8Q.8-.9 6 0Q.7.8 0 8Q-.9.8-6 0Q-.8-.7 0-8"/>
+      <g id="du-bulb">
+        <circle r="17" fill="url(#du-glow)"/><path fill="#6b4332" d="M-2.5-7h5v5h-5z"/>
+        <circle r="4.4" fill="#ffad4a"/><circle r="3" fill="#fff5b9"/>
+      </g>
+      <g id="du-vine">
+        <path d="M0 0Q31-3 46 29T90 58" fill="none" stroke="#adaa61" stroke-width="1.4"/>
+        <path fill="#678061" d="M4 0q6 24 28 24Q24 0 4 0M30 9q-4-25 12-33Q53-3 30 9M43 23q-27 1-24 21Q37 42 43 23M57 46q-15 5-7 28Q63 59 57 46M74 55q-6-25 9-29Q91 45 74 55"/>
+        <path fill="#9d9e55" d="M23 7q-5 21 14 27Q40 16 23 7M50 36q14-19 32-17Q76 38 50 36M90 58q-8 23 13 27Q107 68 90 58"/>
+        <path fill="#47695a" d="M45 28q-5 29-27 30Q23 38 45 28M37 14q16 0 24-18Q47-7 37 14M65 50q7 29 22 26Q90 59 65 50"/>
+      </g>
+      <g id="du-town">
+        <path fill="#27395c" d="M0 40V16h9V8h13v14h8V0h16v14h7V8h13v8h6v-4h15v11h8V5h8v35Z"/>
+        <path d="M4 20h3m6-5h2m4 0h1M14 24h2m19-17h3m4 0h2m-9 6h2m0 6h2m3 1h2m12-7h3m3 4h3m-7 7h2m16-6h2m4 0h2m13-8h3" stroke="#ffd78a" stroke-width="2.5"/>
+      </g>
+      <g id="du-waterlights" fill="none" stroke-linecap="round" stroke="#ffc271">
+        <path d="M-6 0h10M-2 4h9M-4 8h6M-10 14h13m4 0h4M-4 20h10M-5 28h4m4 0h3M-12 39h12M-3 43h10M-9 58h12" opacity=".58" stroke-width="1.8"/>
+        <path d="M-2 1h4M0 8h5M-5 16h7M-1 24h5M-3 34h9M-2 51h4" stroke="#ffe899"/>
+      </g>
+      <g id="du-crescent">
+        <circle cx="249" cy="111" r="90" fill="url(#du-glow)" opacity=".24"/>
+        <path d="M245 86a23 23 0 1 1-20 38A25 25 0 0 0 245 86" fill="#ffe7a7"/>
+      </g>
+      <g id="du-view">
+        <path fill="url(#du-sky)" d="M0 0h420v267H0z"/>
+        <path d="M104 120h1m36-74h1m-28 21h1m63 60h1m-36 31h1m57-100h1m22 6h1m-30 30h1m94 14h1m-21-48h1m-6 89h1m39-7h1m19-56h1m-16 26h1m-76 44h1m-88-64h1m18 14h1m25-25h1" stroke="#ffe8ba" stroke-width="2" stroke-linecap="round"/>
+        <use href="#du-spark" x="145" y="105"/><use href="#du-spark" x="299" y="79"/><use href="#du-spark" x="199" y="148"/>
+        <path d="M70 174q44-25 74-9q35-6 61 1L64 179M261 191q41-16 61-10q27-6 51-4L252 196M43 202l103-13l60-2z" fill="#f3b8a4" opacity=".36"/>
+        <path fill="#595980" d="M0 221L63 180L113 210L152 207Q191 223 221 226Q257 217 282 207L307 212L350 184L420 229V272H0Z"/>
+        <path fill="#3e486e" d="M0 229L50 209L126 227L187 215L252 239L337 208L420 243V268H0Z"/>
+        <use href="#du-town" x="0" y="226"/><use href="#du-town" x="100" y="218"/><use href="#du-town" x="201" y="232"/><use href="#du-town" x="302" y="220"/>
+        <path fill="#142c48" d="M0 254q16-18 39-5q32-21 52-2q14-11 27 0q11-15 25-4q21-2 35 7q18-13 36-5q16-6 23 3q16-19 32-4q14-13 23 0q15-12 32-4q21-14 50 4L420 232v50H0Z"/>
+        <path fill="url(#du-water)" d="M0 262h420v152H0z"/>
+        <path fill="none" d="M39 295l86-3m165-23h60M61 323h69m56-15h76m-34 31h87m-176-68h25m11 14h36m-10 14h59m-211 5h69m24 30h131m-101 15h30m100-29h35m-59-16h90m-128 19h34" stroke="#d4b8bc" opacity=".43" stroke-linecap="round" stroke-width="1.2"/>
+        <path d="M0 261l66 1m7 0h130m145 0h69" stroke="#b08565" stroke-width="2"/>
+        <path d="M197 266Q273 223 355 266h-16a18 17 0 0 0-36 0h-7a22 22 0 0 0-44 0h-7a17 17 0 0 0-34 0Z" fill="#b07d6a"/>
+        <path d="M196 265q78-45 158 0" stroke="#ffdb92" fill="none" stroke-width="2.8"/>
+        <path d="M196 260q78-46 158-1" stroke="#ffe5a7" fill="none" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>
+        <use href="#du-waterlights" x="82" y="266"/><use href="#du-waterlights" x="125" y="266"/><use href="#du-waterlights" x="244" y="268"/><use href="#du-waterlights" x="302" y="268"/><use href="#du-waterlights" x="342" y="267"/>
+        <path fill="none" stroke="#75412f" stroke-width="8" d="M107 0v382M315 0v382M0 198h420M0 365h420"/>
+        <path fill="none" stroke="#e4a568" stroke-width="1.8" d="M111 0v375M311 0v375M0 194h420M0 361h420"/>
+      </g>
+      <g id="du-curtains">
+        <path d="M0 0h94Q86 113 29 228Q60 299 57 381L0 416Z" fill="url(#du-curtain)"/>
+        <path d="M31 0Q42 86 24 200M64 0Q75 67 24 218M18 235Q54 314 35 391M27 238Q46 278 49 370" stroke="#fff1bb" fill="none" stroke-width="3" opacity=".47"/>
+        <path d="M-3 217q20 9 37 5l-3 12q-16 3-34-4Z" fill="#bf864b"/>
+      </g>
+      <g id="du-fairy">
+        <path d="M-13 0Q190 133 435 4" stroke="#433349" stroke-width="2" fill="none"/>
+        <use href="#du-bulb" x="21" y="27"/><use href="#du-bulb" x="69" y="48"/><use href="#du-bulb" x="117" y="63"/>
+        <use href="#du-bulb" x="166" y="71"/><use href="#du-bulb" x="217" y="73"/><use href="#du-bulb" x="268" y="68"/>
+        <use href="#du-bulb" x="315" y="58"/><use href="#du-bulb" x="362" y="42"/><use href="#du-bulb" x="405" y="25"/>
+        <use href="#du-vine" transform="translate(153 0) scale(-.9 .78)"/><use href="#du-vine" transform="translate(279 -6)"/>
+        <use href="#du-vine" transform="translate(346 27) rotate(28) scale(.82)"/>
+      </g>
+      <g id="du-lamp">
+        <ellipse cx="182" cy="435" rx="52" ry="7" fill="#3d231f" opacity=".65"/>
+        <ellipse cx="182" cy="432" rx="37" ry="8" fill="url(#du-brass)"/>
+        <path d="M147 431q1-18 35-18t35 18q-36 8-70 0" fill="url(#du-glass)" stroke="#efb557" stroke-width="2"/>
+        <path d="M163 418q15-8 14-19v-70h10v70q0 12 14 19q-20 6-38 0Z" fill="url(#du-brass)"/>
+        <path d="M174 405h16m-16-61h16" stroke="#ffdf85" stroke-width="4" stroke-linecap="round"/>
+        <path d="M226 324v60" stroke="#e4b366" stroke-width="2.5" stroke-dasharray="2 1"/>
+        <circle fill="url(#du-brass)" cx="226" cy="385" r="4"/>
+        <circle fill="url(#du-glow)" cx="182" cy="334" r="98" opacity=".74"/>
+        <circle cx="182" cy="271" r="6" fill="url(#du-brass)"/>
+        <ellipse cx="182" cy="279" rx="18" ry="7" fill="url(#du-brass)"/>
+        <path d="M106 327q13-50 76-50t76 50q-76 9-152 0" stroke="#f5ca71" stroke-width="1.5" fill="url(#du-glass)"/>
+        <path d="M119 317q14-29 45-32" stroke="#f6ecb0" opacity=".62" fill="none" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="182" cy="327" rx="75" ry="5" fill="#ffcf69"/>
+        <ellipse cx="182" cy="328" rx="34" ry="8" fill="#fff5b7"/>
+        <ellipse cx="182" cy="328" rx="47" ry="19" fill="url(#du-glow)"/>
+      </g>
+      <g id="du-cup">
+        <ellipse cx="21" cy="40" rx="30" ry="5" fill="#4a2719" opacity=".4"/>
+        <path fill="none" d="M40 9q21-5 12 13l-15 9" stroke="#ffdfa8" stroke-width="5"/>
+        <path d="M-1 2h45q-2 35-10 37H10Q2 32-1 2Z" fill="url(#du-china)"/>
+        <ellipse cx="21.5" cy="3" rx="22" ry="4.1" fill="#79462c" stroke="#ffedc2" stroke-width="2.2"/>
+        <path d="M15 16q4-7 7 0q6-8 7-1q1 3-7 10q-9-6-7-9Z" fill="currentColor"/>
+        <path d="M14-6q2-5-3-12t0-13M25-6q5-8 1-15t1-19" fill="none" stroke="#ffe4bd" stroke-width="1.6" opacity=".64"/>
+      </g>
+      <g id="du-daisy">
+        <path fill="none" stroke="#fff2c4" stroke-width="5" stroke-linecap="round" d="M0-10v20M-10 0h20M-7-7L7 7M-7 7L7-7"/>
+        <circle r="4.3" fill="#e89a2a"/>
+      </g>
+      <g id="du-bouquet">
+        <path d="M332 408q1-79-23-89m24 91q-3-78 18-109m-21 105l27-73m-25 68q12-72-10-104m10 104q0-60-40-65" fill="none" stroke="#9da259" stroke-width="2"/>
+        <path fill="#899356" d="M336 374q0-27 27-23q-12 18-27 23M324 356q-18-1-21-26Q319 335 324 356M344 330q1-24 23-19Q358 328 344 330M327 376q-25-4-31-21q23-3 31 21"/>
+        <path d="M318 377l3-14h23l3 14q12 15 2 41q-16 6-34 0q-8-27 3-41Z" fill="#79a2a0" fill-opacity=".6" stroke="#ffdd9e" stroke-width="1.6"/>
+        <path d="M319 388q-5 14 0 26" stroke="#ffe2a4" stroke-width="3" fill="none"/>
+        <use href="#du-daisy" x="310" y="317"/><use href="#du-daisy" x="352" y="302"/><use href="#du-daisy" x="356" y="337"/>
+        <use href="#du-daisy" x="324" y="298"/><use href="#du-daisy" x="291" y="335"/>
+      </g>
+      <g id="du-desk">
+        <path fill="url(#du-oak)" d="M-200 365h820v175h-820z"/>
+        <path fill="#47292a" d="M-200 365h820v22h-820z"/>
+        <path stroke="#d99550" d="M-200 365h820M-200 387h820M-200 407h820M-200 442h820M-200 485h820" stroke-width="1.4" opacity=".7"/>
+        <ellipse fill="url(#du-glow)" cx="183" cy="443" rx="186" ry="66" opacity=".85"/>
+        <use href="#du-lamp"/><use href="#du-bouquet"/>
+        <use href="#du-cup" transform="translate(118 391) scale(-1 1)" color="#45658d"/>
+        <use href="#du-cup" x="241" y="389" color="#ab4936"/>
+        <g transform="translate(100 450) rotate(-7) scale(.86)">
+          <path d="M3 6h132l-3 49H3Z" opacity=".36" fill="#432623"/>
+          <path d="M0 0h130v50H0Z" fill="#f2ce96"/>
+          <path d="M0 50l65-30 65 30M0 0l65 32 65-32" fill="#ffe6b4" stroke="#d4a66c"/>
+          <circle cx="65" cy="29" r="10.5" fill="#9a3324" stroke="#d76b45" stroke-width="2"/>
+          <path d="M60 27q1-5 5-1q6-5 6 1q0 2-6 7q-6-5-5-7" fill="#f4ae71"/>
+        </g>
+        <g transform="translate(261 463) rotate(-14)" fill="none" stroke="#452425" stroke-width="5">
+          <path d="M1 1C-26 4-11-30 1-15C15-30 30 4 1 1M1 1h53m-3 1v9m-9-9v6" stroke="#67351b" transform="translate(1 3)"/>
+          <path d="M1 1C-26 4-11-30 1-15C15-30 30 4 1 1M1 1h53m-3 1v9m-9-9v6" stroke="#f9ca6a"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+  <div class="du-book">
+    <div class="du-art" aria-hidden="true">
+      <svg class="du-full" viewBox="0 0 420 500" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <use href="#du-view"/>
+        <use href="#du-crescent"/>
+        <use href="#du-curtains"/><use href="#du-curtains" transform="translate(420 0) scale(-1 1)"/>
+        <use href="#du-fairy"/>
+        <use href="#du-desk"/>
+        <rect width="420" height="500" filter="url(#du-fiber)" opacity=".18"/>
+      </svg>
+      <svg class="du-strip" viewBox="0 0 420 216" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <use href="#du-view" transform="translate(0 -8) scale(1 .49)"/>
+        <use href="#du-crescent" transform="translate(120 -2) scale(.55)"/>
+        <use href="#du-curtains" transform="scale(1 .48)"/><use href="#du-curtains" transform="translate(420 0) scale(-1 .48)"/>
+        <use href="#du-fairy" transform="translate(0 -39)"/>
+        <use href="#du-desk" transform="translate(87 -82) scale(.58)"/>
+        <rect width="420" height="216" filter="url(#du-fiber)" opacity=".15"/>
+      </svg>
+    </div>
+    <div class="du-leaf">
+      <div class="du-sign" lang="en">Dear Us</div>
+      <h1 id="du-title">给你</h1>
+      <svg class="du-thread" viewBox="0 0 180 21" aria-hidden="true" focusable="false"><path d="M2 17C38 2 74 19 87 14C99 11 105 1 99 1C93 1 91 6 90 8C86 0 80 3 82 8C90 25 136 5 178 13"/></svg>
+      <p class="du-greeting">窗边那盏灯，一直为你亮着。</p>
+      <form id="unlock" autocomplete="off">
+        <div class="du-key">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 12-9 9m2-2 2 2m1-5 2 2M12 12C1 3 14-2 15 6c6-6 12 7-3 6Z"/></svg>
+          <input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="粘贴单独收到的口令" aria-label="粘贴单独收到的口令" aria-describedby="feedback">
+          <button id="reveal" type="button" aria-controls="key">显示</button>
+        </div>
+        <button id="open" type="submit">从开场看起</button>
+        <button id="direct" type="button">直接进房间<svg viewBox="0 0 22 16" aria-hidden="true" focusable="false"><path d="M2 8h17m-6-6 6 6-6 6"/></svg></button>
+      </form>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</main>
+
+<aside hidden id="wait"><p role="status" id="progress"></p><button id="stop">锁上房间</button></aside>
+<noscript>请用支持 JavaScript 的系统浏览器打开。</noscript>
+<script>(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const field = byId('key'), gate = byId('gate'), status = byId('feedback');
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let active, frame, hiddenAt, backgroundTimer;
+  function busy(flag) {
+    byId('unlock').setAttribute('aria-busy',String(flag));
+    for (const id of ['key','reveal','open','direct']) byId(id).disabled=flag;
+  }
+  function showKey(show) {
+    field.type=show?'text':'password';
+    byId('reveal').textContent=show?'隐藏':'显示';
+    byId('reveal').setAttribute('aria-pressed',String(show));
+  }
+  function lock(note='') {
+    if(active) {
+      active.cancel.abort();
+      if(active.urls) Object.values(active.urls).forEach(url=>URL.revokeObjectURL(url));
+    }
+    active=undefined;
+    frame?.remove();
+    frame=undefined;
+    window.giftFavorites='';
+    field.value='';
+    showKey(false);
+    byId('wait').hidden=true;
+    gate.hidden=false;
+    status.textContent=note;
+    busy(false);
+  }
+  function assertActive(session) {
+    if(session !== active) throw new DOMException('', 'AbortError');
+  }
+  async function openBytes(session,bytes,label) {
+    assertActive(session);
+    const params={name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:enc.encode(label)};
+    return crypto.subtle.decrypt(params,session.key,bytes.subarray(12));
+  }
+  async function request(session,path) {
+    assertActive(session);
+    const controller = new AbortController();
+    const stop=()=>controller.abort();
+    session.cancel.signal.addEventListener('abort',stop);
+    const timeout=setTimeout(stop,60000);
+    try {
+      const response=await fetch(path,{credentials:'omit',signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'});
+      if(!response.ok)throw new Error('network');
+      return new Uint8Array(await response.arrayBuffer());
+    } finally {
+      clearTimeout(timeout);
+      session.cancel.signal.removeEventListener('abort',stop);
+    }
+  }
+  async function authenticate(session,code) {
+    const material = await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveBits']);
+    const raw = new Uint8Array(await crypto.subtle.deriveBits({
+      name:'PBKDF2',salt:un64('uZveRD9zJmy3EUZLC71udw=='),iterations:600000,hash:'SHA-256'
+    },material,256));
+    session.key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+    raw.fill(0);
+    const ciphertext = un64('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');
+    let index;
+    try {
+      index=await openBytes(session,ciphertext,'index');
+    } catch (e) {
+      if(e.name==='OperationError')throw new Error('denied');
+      throw e;
+    }
+    session.index=JSON.parse(dec.decode(index));
+  }
+  async function prepare(session,group) {
+    if(session.pages[group]) return;
+    const output=frame?byId('progress'):status;
+    const pending=[], parts={}, entries=[];
+    let total=0, done=0;
+    for(const [name,[set,type,ids,size]] of Object.entries(session.index)) {
+      if(set!==group) continue;
+      total+=size;
+      entries.push({name,type});
+      parts[name]=[];
+      ids.forEach((id,i)=>pending.push({id,name,i}));
+    }
+    const progress=()=>{output.textContent=(group==='movie'?'正在准备开场影片':'正在为你开灯')+' · '+ Math.floor(100*done/total)+'%'};
+    progress();
+    async function download(){
+      while(pending.length) {
+        const {id,name,i}=pending.shift();
+        for(let attempt=0;;attempt++) {
+          try {
+            const buffer=await request(session,'./b/'+id+'.bin');
+            const block=await openBytes(session,buffer,'item:'+name+':'+i);
+            assertActive(session);
+            parts[name][i]=block;
+            done+=block.byteLength;
+            progress();
+            break;
+          } catch(e) {
+            assertActive(session);
+            if(attempt>=2) throw e;
+            await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+          }
+        }
+      }
+    }
+    await Promise.all(Array.from({length:5},download));
+    assertActive(session);
+    for(const {name,type} of entries) {
+      if(type==='template') session.pages[group]=dec.decode(parts[name][0]);
+      else session.urls[name]=URL.createObjectURL(new Blob(parts[name],{type}));
+      delete parts[name];
+    }
+  }
+  async function display(session,group,ending=false) {
+    if(session.switching)return;
+    session.switching=true;
+    if(frame)byId('wait').hidden=false;
+    try {
+      await prepare(session,group);
+      assertActive(session);
+      const next=document.createElement('iframe');
+      next.id='stage';
+      next.title=group==='room'?'我们的房间':'开场影片';
+      next.allowFullscreen=true;
+      next.setAttribute('allow','autoplay; fullscreen; picture-in-picture');
+      const html=session.pages[group].replace(/__G_([a-zA-Z0-9_]+)__/g,(_,name)=>{
+        if (!session.urls[name])throw new Error('missing asset');
+        return session.urls[name];
+      });
+      next.srcdoc=html.replace('<head>',"<head><script>window.giftEnding="+Boolean(ending)+"<\/script>");
+      frame?.remove();
+      document.body.append(next);
+      frame=next;
+      byId('wait').hidden=true;
+      gate.hidden=true;
+      status.textContent='';
+    } finally {session.switching=false}
+  }
+  function fail(session,error) {
+    if(session!==active)return;
+    if(error.message==='denied') {
+      lock('口令不对，再核对一下吧。');
+      field.focus();
+    } else lock('没能打开，请检查网络或换系统浏览器重试。');
+  }
+  async function enter(group) {
+    if(active)return;
+    if(!window.crypto?.subtle || typeof AbortController==='undefined') {
+      status.textContent='请用系统浏览器打开原来的网址。';
+      return;
+    }
+    const code=field.value.normalize('NFKC').toUpperCase().replace(/[\s‐‑–—-]/g,'');
+    if(!code){status.textContent='先粘贴收到的口令吧。';field.focus();return}
+    const session=active={cancel:new AbortController(),urls:{},pages:{}};
+    field.value='';
+    field.blur();
+    showKey(false);
+    busy(true);
+    status.textContent='正在核对口令…';
+    try {
+      await authenticate(session,code);
+      await display(session,group);
+    } catch (error) {fail(session,error)}
+  }
+  byId('reveal').onclick=()=>showKey(field.type==='password');
+  byId('unlock').onsubmit=e=>{e.preventDefault();enter('movie')};
+  byId('direct').onclick=()=>enter('room');
+  byId('stop').onclick=()=>lock('房间已锁好。');
+  window.addEventListener('message',e=>{
+    if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin)return;
+    const session=active, msg=e.data?.type;
+    if(msg==='gift:lock')return lock('房间已锁好。');
+    if(msg==='gift:room'||msg==='gift:movie')
+      display(session,msg.slice(5),e.data.ending).catch(err=>fail(session,err));
+  });
+  window.addEventListener('pagehide',()=>lock());
+  document.addEventListener('visibilitychange',()=>{
+    clearTimeout(backgroundTimer);
+    if(document.hidden){
+      hiddenAt=Date.now();
+      backgroundTimer=setTimeout(()=>lock(),300000);
+    }else if(hiddenAt && Date.now()-hiddenAt>=300000)lock();
+  });
+})();
+</script></body></html>
